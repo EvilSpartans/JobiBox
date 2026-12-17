@@ -69,7 +69,6 @@ export default function InterestsAndMore() {
   const platform = platformInput.trim();
   const url = urlInput.trim();
   if (!platform || !url) return;
-  if (socialNetworks.length >= 5) return;
   setSocialNetworks((prev) => [...prev, { platform, url }]);
   setPlatformInput("");
   setUrlInput("");
@@ -119,7 +118,7 @@ export default function InterestsAndMore() {
    interests,
    socialNetworks: socialNetworks.filter((sn) => sn?.platform || sn?.url),
    drivingLicenses: resume?.drivingLicenses || [],
-   other: other.trim() || undefined,
+   other: other.trim(),
   };
 
   try {
@@ -167,16 +166,12 @@ export default function InterestsAndMore() {
       </h3>
       <div className="flex flex-wrap items-center gap-2 mb-4">
        <p className="text-sm text-gray-400">{t("resume.interests.hint")}</p>
-       {interests.length >= 5 && (
-        <span className="text-sm text-amber-400">{t("resume.interests.maxReached", { max: 5 })}</span>
-       )}
       </div>
       <AddItemInput
        value={interestInput}
        onChange={setInterestInput}
        onAdd={addInterest}
        placeholder={t("resume.interests.placeholder")}
-       maxItems={5}
        currentCount={interests.length}
        showMaxReachedMessage={false}
       />
@@ -206,9 +201,6 @@ export default function InterestsAndMore() {
       </h3>
       <div className="flex flex-wrap items-center gap-2 mb-4">
        <p className="text-sm text-gray-400">{t("resume.interests.socialMediaHint")}</p>
-       {socialNetworks.length >= 5 && (
-        <span className="text-sm text-amber-400">{t("resume.interests.maxReached", { max: 5 })}</span>
-       )}
       </div>
       <div className="flex flex-col sm:flex-row gap-3 items-stretch sm:items-center">
        <input
@@ -229,7 +221,7 @@ export default function InterestsAndMore() {
        <button
         type="button"
         onClick={addSocialNetwork}
-        disabled={socialNetworks.length >= 5 || !platformInput.trim() || !urlInput.trim()}
+        disabled={!platformInput.trim() || !urlInput.trim()}
         className="px-6 py-3 rounded-xl bg-emerald-600 text-white font-semibold hover:bg-emerald-700 disabled:opacity-50 disabled:cursor-not-allowed shrink-0"
        >
         {t("resume.interests.validate")}

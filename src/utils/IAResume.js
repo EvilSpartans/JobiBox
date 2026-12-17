@@ -28,6 +28,11 @@ import template27 from "../../assets/images/resume/template27.jpg";
 import template28 from "../../assets/images/resume/template28.jpg";
 import template29 from "../../assets/images/resume/template29.jpg";
 import template30 from "../../assets/images/resume/template30.jpg";
+import templateAts from "../../assets/images/resume/template-ats.png";
+
+export const ATS_TEMPLATE_IMAGE = templateAts;
+
+export const RESUME_MAX_EXPERIENCES = 8;
 
 export const CV_STEPS_STEPPER = [
  {

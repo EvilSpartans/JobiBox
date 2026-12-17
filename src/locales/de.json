@@ -40,7 +40,8 @@
    "templateFilter_confirmed": "CV Berufserfahren",
    "templateFilter_experienced": "CV langjährige Berufserfahrung",
    "templateFilter_skills": "CV Kompetenzen & Qualitäten",
-   "templateFilter_no_photo": "Ohne Foto"
+   "templateFilter_no_photo": "Ohne Foto",
+   "templateAts": "ATS — von Recruiting-Software lesbar"
   },
   "personalInfo": {
    "lastName": "Nachname *",
@@ -53,19 +54,27 @@
    "contractType": "Gesuchte Vertragsart",
    "alternanceDuration": "Dauer der Ausbildung",
    "alternanceStartDate": "Startdatum",
-   "licenses": "Führerschein"
+   "licenses": "Führerschein",
+   "agePlaceholder": "21 oder TT/MM/JJJJ",
+   "ageFormatError": "Geben Sie ein Alter zwischen 14 und 120 oder ein Geburtsdatum TT/MM/JJJJ ein."
   },
   "skills": {
    "languagesTitle": "Gesprochene Sprachen",
    "languagesHint": "Wählen Sie eine Sprache und ihr Niveau (max. 5).",
    "chooseLanguage": "Sprache wählen",
    "level": "Niveau",
-   "languageLevels": ["Anfänger", "Mittelstufe", "Fortgeschritten", "Zweisprachig", "Muttersprache"],
+   "languageLevels": [
+    "Anfänger",
+    "Mittelstufe",
+    "Fortgeschritten",
+    "Zweisprachig",
+    "Muttersprache"
+   ],
    "noLanguage": "Noch keine Sprache ausgewählt",
    "hardSkills": "Fachkompetenzen",
    "softSkills": "Soziale Kompetenzen",
-   "hardSkillsHint": "Bereich + bis zu 6 technische Kompetenzen.",
-   "softSkillsHint": "Wählen Sie bis zu 6 persönliche Qualitäten.",
+   "hardSkillsHint": "Bereich + bis zu 10 Fachkompetenzen.",
+   "softSkillsHint": "Wählen Sie bis zu 10 Soft Skills.",
    "chooseDomain": "Tätigkeitsbereich wählen",
    "customSkill": "Individuelle Kompetenz",
    "selectDomain": "Wählen Sie einen Bereich, um Kompetenzen zu sehen",
@@ -127,7 +136,9 @@
    "audioMicError": "Kein Zugriff auf das Mikrofon. Prüfe die Berechtigungen und versuche es erneut.",
    "audioGenericError": "Ein Fehler ist aufgetreten. Bitte versuche es erneut.",
    "cancel": "Abbrechen",
-   "replace": "Ersetzen"
+   "replace": "Ersetzen",
+   "skipStep": "Diesen Schritt überspringen",
+   "addManually": "Manuell hinzufügen"
   },
   "finalization": {
    "congrats": "Herzlichen Glückwunsch!",
@@ -193,16 +204,29 @@
    "createResumePhoto": "Mein Lebenslauf-Foto erstellen",
    "createVideoPhoto": "Mein Lebenslauf-Videofoto erstellen",
    "descriptionResumePhoto": "Dieses Foto wird auf Ihrem Papier-Lebenslauf verwendet.",
-   "descriptionVideoPhoto": "Dieses Bild wird als Miniaturansicht Ihres Videos angezeigt."
+   "descriptionVideoPhoto": "Dieses Bild wird als Miniaturansicht Ihres Videos angezeigt.",
+   "useProfilePhoto": "Profilfoto verwenden",
+   "removePhoto": "Foto vom Lebenslauf entfernen",
+   "cropTitle": "Foto zuschneiden (quadratisch)",
+   "cropRetry": "Wiederholen",
+   "cropValidate": "Bestätigen",
+   "cropZoom": "Zoom",
+   "confirmResumePhoto": "Dieses Foto für den Lebenslauf verwenden?",
+   "confirmVideoPhoto": "Dieses Foto als Miniatur verwenden?",
+   "lookAtCamera": "Schauen Sie in die Kamera und lächeln Sie 🙂",
+   "cameraLoading": "Kamera wird gestartet…",
+   "takePhoto": "Foto aufnehmen",
+   "yes": "Ja",
+   "no": "Nein"
   },
   "interests": {
    "title": "Interessen",
-   "hint": "Füge Hobbys und Leidenschaften hinzu (max. 5).",
+   "hint": "Fügen Sie Ihre Hobbys und Interessen hinzu.",
    "placeholder": "z.B.: Lesen, Wandern, Musik...",
    "noInterests": "Kein Interesse hinzugefügt",
    "noNetworks": "Kein soziales Netzwerk hinzugefügt",
    "socialMedia": "Soziale Netzwerke",
-   "socialMediaHint": "Plattform und URL (max. 5).",
+   "socialMediaHint": "Plattform und URL.",
    "platform": "Plattform (z.B. LinkedIn)",
    "url": "URL",
    "validate": "Bestätigen",
@@ -210,6 +234,14 @@
    "licenses": "Führerschein",
    "other": "Sonstiges (Freitext)",
    "otherPlaceholder": "Zusätzliche Informationen..."
+  },
+  "adapt": {
+   "overflowTitle": "Inhalt überschreitet eine Seite",
+   "overflowSubtitle": "Die aktuelle Textgröße ragt leicht über eine Seite hinaus. Sie können die Textgröße verringern oder das aktuelle Layout behalten.",
+   "underfillTitle": "Viel freier Platz",
+   "underfillSubtitle": "Ihr Lebenslauf lässt viel Leerraum. Sie können die Textgröße leicht erhöhen.",
+   "applySize": "Größe {{label}} anwenden",
+   "keep": "Beibehalten"
   }
  },
  "common": {
@@ -233,5 +265,88 @@
   "zh": "Chinesisch",
   "hi": "Hindi",
   "ko": "Koreanisch"
+ },
+ "bdpia": {
+  "homeTitle": "KI-Standortbestimmung",
+  "homeSubtitle": "Entdecke deine Stärken und passende Berufe.",
+  "landing": {
+   "title": "Standortbestimmung",
+   "subtitle": "Wähle deinen Begleiter für den Start.",
+   "intro": "Ein interaktiver Fragebogen, um dich besser kennenzulernen und passende Berufswege zu erkunden.",
+   "mascotMarcus": "Marcus",
+   "mascotMarcusDesc": "Strukturierter Ablauf, ideal für den Einstieg.",
+   "mascotLouis": "Louis",
+   "mascotLouisDesc": "Vertiefter Ablauf mit personalisierten Fragen.",
+   "continue": "Weiter"
+  },
+  "mode": {
+   "title": "Modus wählen",
+   "intro": "Du hast {{mascot}} gewählt. Wähle den passenden Modus.",
+   "standardTitle": "Standard",
+   "standardDuration": "~18 Min.",
+   "standardDesc": "3 Kategorien für ein klares Profilbild.",
+   "standardDetail": "Vollständiger Bericht in deinem Jobissim-Konto.",
+   "advancedTitle": "Erweitert",
+   "advancedDuration": "~25 Min.",
+   "advancedDesc": "4 Kategorien inkl. Aptituden und vertiefte Analyse.",
+   "advancedDetail": "Detaillierter Bericht und Berufsempfehlungen.",
+   "recommended": "Empfohlen",
+   "back": "Zurück",
+   "start": "Assessment starten",
+   "starting": "Wird vorbereitet…"
+  },
+  "progress": {
+   "step": "Schritt {{current}} / {{total}}",
+   "question": "Frage {{current}} / {{total}}"
+  },
+  "question": {
+   "continue": "Weiter",
+   "validate": "Bestätigen",
+   "next": "Weiter",
+   "finish": "Abschließen",
+   "yes": "Ja",
+   "no": "Nein",
+   "categoryLabel": "Kategorie {{n}}",
+   "estimatedDuration": "Geschätzte Dauer: {{duration}}",
+   "selectRange": "Wähle zwischen {{min}} und {{max}} Elementen",
+   "swipeProgress": "Aussage {{current}} / {{total}}",
+   "duelProgress": "Duell {{current}} / {{total}}",
+   "duelHint": "Wähle die passendere Option.",
+   "prevDuel": "Vorheriges Duell",
+   "scenarioProgress": "Situation {{current}} / {{total}}",
+   "prevScenario": "Vorherige Situation",
+   "prevQuestion": "Vorherige Frage",
+   "prevExercise": "Vorherige Übung",
+   "aptMatrixHint": "Finde den fehlenden Wert im Raster.",
+   "aptSeriesHint": "Welche Zahl vervollständigt die Reihe?",
+   "aptVerbalHint": "Wähle die richtige Antwort.",
+   "louisJobHint": "Gib den angestrebten Beruf oder Bereich an.",
+   "louisJobLabel": "Zielberuf",
+   "louisJobPlaceholder": "z. B. Elektriker, Handel, Pflege…",
+   "generatingTitle": "Nächster Teil wird vorbereitet…",
+   "generatingHint": "Das kann einen Moment dauern. Bitte warten.",
+   "louisJobRequired": "Enter the job you want to test compatibility with.",
+   "sliderRather": "Rather: {{label}}",
+   "sliderBetween": "In between"
+  },
+  "final": {
+   "title": "Assessment gespeichert",
+   "message": "Dein Assessment ist in deinem Jobissim-Konto gespeichert.",
+   "hint": "Melde dich bei Jobissim an, um es einzusehen und mit deiner Beratung zu teilen.",
+   "home": "Zur Startseite",
+   "error": "Das Assessment konnte nicht abgeschlossen werden. Bitte erneut versuchen.",
+   "retry": "Erneut versuchen"
+  },
+  "error": {
+   "accessDenied": "Dieses Konto ist nicht mit der Organisation dieser JobiBox verknüpft. Erstelle ein Konto an der Box oder bitte um Hilfe.",
+   "backHome": "Zur Startseite"
+  },
+  "mascot": {
+   "speaking": "Speaking…",
+   "muted": "Sound off",
+   "guide": "Guide",
+   "unmuteTitle": "Turn voice on",
+   "muteTitle": "Mute voice"
+  }
  }
 }

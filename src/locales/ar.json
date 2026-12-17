@@ -40,7 +40,8 @@
    "templateFilter_confirmed": "سيرة ذاتية مسار مؤكد",
    "templateFilter_experienced": "سيرة ذاتية مسار خبير",
    "templateFilter_skills": "سيرة ذاتية تركز على المهارات والصفات",
-   "templateFilter_no_photo": "بدون صورة"
+   "templateFilter_no_photo": "بدون صورة",
+   "templateAts": "ATS — قابل للقراءة بواسطة برامج التوظيف"
   },
   "personalInfo": {
    "lastName": "الاسم العائلي *",
@@ -53,19 +54,27 @@
    "contractType": "نوع العقد المطلوب",
    "alternanceDuration": "مدة التناوب",
    "alternanceStartDate": "تاريخ البدء",
-   "licenses": "رخصة القيادة"
+   "licenses": "رخصة القيادة",
+   "agePlaceholder": "21 أو يوم/شهر/سنة",
+   "ageFormatError": "أدخل عمراً بين 14 و120 أو تاريخ ميلاد بصيغة يوم/شهر/سنة."
   },
   "skills": {
    "languagesTitle": "اللغات المنطوقة",
    "languagesHint": "اختر لغة ثم مستواها (5 كحد أقصى).",
    "chooseLanguage": "اختر لغة",
    "level": "المستوى",
-   "languageLevels": ["مبتدئ", "متوسط", "متقدم", "ثنائي اللغة", "لغة أم"],
+   "languageLevels": [
+    "مبتدئ",
+    "متوسط",
+    "متقدم",
+    "ثنائي اللغة",
+    "لغة أم"
+   ],
    "noLanguage": "لم يتم اختيار أي لغة بعد",
    "hardSkills": "المهارات التقنية",
    "softSkills": "المهارات الشخصية",
-   "hardSkillsHint": "المجال + حتى 6 مهارات تقنية.",
-   "softSkillsHint": "اختر حتى 6 صفات شخصية.",
+   "hardSkillsHint": "المجال + حتى 10 مهارات تقنية.",
+   "softSkillsHint": "اختر حتى 10 مهارات شخصية.",
    "chooseDomain": "اختر مجال النشاط",
    "customSkill": "مهارة مخصصة",
    "selectDomain": "حدد مجالاً لرؤية المهارات",
@@ -127,7 +136,9 @@
    "audioMicError": "تعذّر الوصول إلى الميكروفون. تحقق من الأذونات وأعد المحاولة.",
    "audioGenericError": "حدث خطأ. حاول مرة أخرى.",
    "cancel": "إلغاء",
-   "replace": "استبدال"
+   "replace": "استبدال",
+   "skipStep": "تخطي هذه الخطوة",
+   "addManually": "إضافة يدوياً"
   },
   "finalization": {
    "congrats": "تهانينا!",
@@ -193,16 +204,29 @@
    "createResumePhoto": "إنشاء صورة السيرة الذاتية",
    "createVideoPhoto": "إنشاء صورة السيرة الذاتية بالفيديو",
    "descriptionResumePhoto": "سيتم استخدام هذه الصورة في سيرتك الذاتية الورقية.",
-   "descriptionVideoPhoto": "سيتم عرض هذه الصورة كصورة مصغرة لفيديو سيرتك الذاتية."
+   "descriptionVideoPhoto": "سيتم عرض هذه الصورة كصورة مصغرة لفيديو سيرتك الذاتية.",
+   "useProfilePhoto": "استخدام صورة ملفي الشخصي",
+   "removePhoto": "إزالة الصورة من السيرة",
+   "cropTitle": "قص الصورة (مربع)",
+   "cropRetry": "إعادة",
+   "cropValidate": "تأكيد",
+   "cropZoom": "تكبير",
+   "confirmResumePhoto": "استخدام هذه الصورة في السيرة؟",
+   "confirmVideoPhoto": "استخدام هذه الصورة كصورة مصغرة؟",
+   "lookAtCamera": "انظر إلى الكاميرا وابتسم 🙂",
+   "cameraLoading": "جاري تشغيل الكاميرا…",
+   "takePhoto": "التقاط صورة",
+   "yes": "نعم",
+   "no": "لا"
   },
   "interests": {
    "title": "الاهتمامات",
-   "hint": "أضف هواياتك وشغفك (5 كحد أقصى).",
+   "hint": "أضف هواياتك واهتماماتك.",
    "placeholder": "مثال: قراءة، مشي، موسيقى...",
    "noInterests": "لم تتم إضافة اهتمامات",
    "noNetworks": "لم تتم إضافة شبكات اجتماعية",
    "socialMedia": "وسائل التواصل الاجتماعي",
-   "socialMediaHint": "المنصة والرابط (5 كحد أقصى).",
+   "socialMediaHint": "المنصة والرابط.",
    "platform": "المنصة (مثال: لينكد إن)",
    "url": "الرابط",
    "validate": "تأكيد",
@@ -210,6 +234,14 @@
    "licenses": "رخصة القيادة",
    "other": "أخرى (نص حر)",
    "otherPlaceholder": "معلومات إضافية..."
+  },
+  "adapt": {
+   "overflowTitle": "المحتوى يتجاوز صفحة واحدة",
+   "overflowSubtitle": "حجم النص الحالي يتجاوز صفحة واحدة قليلاً. يمكنك تقليل حجم النص أو الإبقاء على العرض الحالي.",
+   "underfillTitle": "مساحة فارغة كبيرة",
+   "underfillSubtitle": "سيرتك الذاتية تترك مساحة فارغة كبيرة. يمكنك تكبير حجم النص قليلاً.",
+   "applySize": "تطبيق الحجم {{label}}",
+   "keep": "الإبقاء"
   }
  },
  "common": {
@@ -233,5 +265,88 @@
   "zh": "الصينية",
   "hi": "الهندية",
   "ko": "الكورية"
+ },
+ "bdpia": {
+  "homeTitle": "تقييم التموضع المهني بالذكاء الاصطناعي",
+  "homeSubtitle": "اكتشف نقاط قوتك والمهن المناسبة لك.",
+  "landing": {
+   "title": "تقييم التموضع",
+   "subtitle": "اختر مرافقك لبدء المسار.",
+   "intro": "استبيان تفاعلي للتعرف على نفسك واستكشاف مسارات مهنية تناسب ملفك.",
+   "mascotMarcus": "ماركوس",
+   "mascotMarcusDesc": "مسار منظم، مثالي للاستكشاف الأول.",
+   "mascotLouis": "لويس",
+   "mascotLouisDesc": "مسار معمّق مع أسئلة مخصصة.",
+   "continue": "متابعة"
+  },
+  "mode": {
+   "title": "اختر المستوى",
+   "intro": "اخترت {{mascot}}. حدد الوضع المناسب.",
+   "standardTitle": "قياسي",
+   "standardDuration": "~18 د",
+   "standardDesc": "3 فئات لرؤية واضحة لملفك.",
+   "standardDetail": "تقرير كامل في حسابك على Jobissim.",
+   "advancedTitle": "متقدم",
+   "advancedDuration": "~25 د",
+   "advancedDesc": "4 فئات تشمل القدرات وتحليلاً أعمق.",
+   "advancedDetail": "تقييم مفصل وتوصيات مهنية.",
+   "recommended": "موصى به",
+   "back": "رجوع",
+   "start": "بدء التقييم",
+   "starting": "جاري التحضير…"
+  },
+  "progress": {
+   "step": "الخطوة {{current}} / {{total}}",
+   "question": "السؤال {{current}} / {{total}}"
+  },
+  "question": {
+   "continue": "متابعة",
+   "validate": "تأكيد",
+   "next": "التالي",
+   "finish": "إنهاء",
+   "yes": "نعم",
+   "no": "لا",
+   "categoryLabel": "الفئة {{n}}",
+   "estimatedDuration": "المدة التقديرية: {{duration}}",
+   "selectRange": "اختر بين {{min}} و {{max}} عناصر",
+   "swipeProgress": "جملة {{current}} / {{total}}",
+   "duelProgress": "مواجهة {{current}} / {{total}}",
+   "duelHint": "اختر الخيار الأنسب لك.",
+   "prevDuel": "المواجهة السابقة",
+   "scenarioProgress": "موقف {{current}} / {{total}}",
+   "prevScenario": "الموقف السابق",
+   "prevQuestion": "السؤال السابق",
+   "prevExercise": "التمرين السابق",
+   "aptMatrixHint": "أوجد القيمة الناقصة في الشبكة.",
+   "aptSeriesHint": "أي رقم يكمل السلسلة؟",
+   "aptVerbalHint": "اختر الإجابة الصحيحة.",
+   "louisJobHint": "حدد المهنة أو المجال المستهدف.",
+   "louisJobLabel": "المهنة المستهدفة",
+   "louisJobPlaceholder": "مثال: كهربائي، تجارة، رعاية…",
+   "generatingTitle": "جاري تحضير الجزء التالي…",
+   "generatingHint": "قد يستغرق ذلك لحظات. يرجى الانتظار.",
+   "louisJobRequired": "أدخل المهنة التي تريد اختبار توافقك معها.",
+   "sliderRather": "أقرب إلى: {{label}}",
+   "sliderBetween": "بينهما"
+  },
+  "final": {
+   "title": "تم حفظ التقييم",
+   "message": "تم حفظ تقييمك في حسابك على Jobissim.",
+   "hint": "سجّل الدخول إلى Jobissim لعرضه ومشاركته مع مستشارك.",
+   "home": "العودة للرئيسية",
+   "error": "تعذر إتمام التقييم. حاول مرة أخرى.",
+   "retry": "إعادة المحاولة"
+  },
+  "error": {
+   "accessDenied": "هذا الحساب غير مرتبط بمؤسسة هذه المحطة. أنشئ حساباً على المحطة أو اطلب المساعدة.",
+   "backHome": "العودة للرئيسية"
+  },
+  "mascot": {
+   "speaking": "يتحدث…",
+   "muted": "الصوت مُوقَف",
+   "guide": "دليل",
+   "unmuteTitle": "تفعيل الصوت",
+   "muteTitle": "إيقاف الصوت"
+  }
  }
 }

@@ -9,6 +9,7 @@ export default function Input({
  placeholder = "",
  full = false,
  required = false,
+ inputMode,
 }) {
  return (
   <div className={full ? "md:col-span-2" : ""}>
@@ -19,6 +20,7 @@ export default function Input({
     value={value}
     onChange={onChange}
     placeholder={placeholder}
+    inputMode={inputMode}
     className={`w-full rounded-xl bg-white/5 border px-4 py-3 outline-none transition
           ${
            required && !value

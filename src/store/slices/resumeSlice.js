@@ -2,6 +2,7 @@ import { createAsyncThunk, createSlice } from "@reduxjs/toolkit";
 import axios from "axios";
 import { normalizeAiTrainingDates } from "../../utils/DateUtils";
 import { mapResumeSettingsFromApi } from "../../utils/resumeCvtheque";
+import { getCurrentLang } from "../../i18n";
 
 /**
  * ResumeUpdateDto : trainings[i][degree|school|startDate|endDate|description], idem experiences avec title|company|…
@@ -189,12 +190,14 @@ export const getResume = createAsyncThunk(
 export const createResume = createAsyncThunk(
  "resume/create",
  async (
-  { token, title, template, mainColor, fontScale, anonymous },
+  { token, title, template, mainColor, fontScale, anonymous, ats, locale },
   { rejectWithValue },
  ) => {
   try {
    const body = { title, template, mainColor, fontScale: fontScale ?? 1.0 };
    if (anonymous !== undefined) body.anonymous = anonymous;
+   if (ats !== undefined) body.ats = ats;
+   if (locale !== undefined) body.locale = locale;
    const { data } = await axios.post(`${BASE_URL}/resume/create`, body, {
     headers: {
      Authorization: `Bearer ${token}`,
@@ -270,9 +273,8 @@ export const updateResume = createAsyncThunk(
     formData.append("anonymous", payload.anonymous ? "true" : "false");
    }
 
-   if (payload.locale !== undefined) {
-    formData.append("locale", payload.locale);
-   }
+   const localeValue = payload.locale ?? resume.locale ?? getCurrentLang();
+   formData.append("locale", String(localeValue));
 
    if (payload.qrcodePostId !== undefined) {
     formData.append("qrcodePostId", payload.qrcodePostId ?? "");
@@ -293,8 +295,14 @@ export const updateResume = createAsyncThunk(
     );
    }
 
-   if (payload.avatar instanceof File) {
+   if (payload.removeAvatar === true) {
+    formData.append("removeAvatar", "1");
+   } else if (payload.avatar instanceof File) {
     formData.append("avatar", payload.avatar);
+   }
+
+   if (payload.enrichProfile) {
+    formData.append("enrichProfile", "1");
    }
 
    if (payload.personalInfo) {

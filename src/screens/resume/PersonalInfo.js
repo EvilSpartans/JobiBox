@@ -13,6 +13,10 @@ import FormSeparator from "../../components/resume/FormSeparator";
 import { CONTRACTS, CV_STEPS_STEPPER } from "../../utils/IAResume";
 import GlowBackground from "../../components/resume/GlowBackground";
 import { getResume, updateResume } from "../../store/slices/resumeSlice";
+import {
+ normalizeResumeAgeFormValue,
+ validateResumeAgeOrBirthDate,
+} from "../../utils/DateUtils";
 
 export default function PersonalInfo() {
  const { t } = useTranslation();
@@ -76,7 +80,10 @@ export default function PersonalInfo() {
    phone: resume.personalInfo?.phone || prev.phone,
    address: resume.personalInfo?.address || prev.address,
    website: resume.personalInfo?.website || prev.website,
-   age: resume.age ?? prev.age,
+   age:
+    resume.age !== undefined && resume.age !== null
+     ? normalizeResumeAgeFormValue(resume.age)
+     : prev.age,
    contractType: Array.isArray(resume.contractType) ? resume.contractType : [],
    alternanceDuration: resume.alternanceDuration || prev.alternanceDuration,
    alternanceStartDate: resume.alternanceStartDate || prev.alternanceStartDate,
@@ -99,10 +106,13 @@ export default function PersonalInfo() {
 
  const isAlternance = form.contractType.includes("Alternance");
 
+ const ageValidationError = validateResumeAgeOrBirthDate(form.age);
+
  const isFormValid =
   form.firstName.trim() !== "" &&
   form.lastName.trim() !== "" &&
-  form.email.trim() !== "";
+  form.email.trim() !== "" &&
+  !ageValidationError;
 
  const handleNavigate = async (step, direction) => {
   if (direction === "backward") {
@@ -152,7 +162,10 @@ export default function PersonalInfo() {
     address: form.address,
     website: form.website,
    },
-   age: form.age ? parseInt(form.age, 10) : undefined,
+   age:
+    String(form.age ?? "").trim() === ""
+     ? ""
+     : normalizeResumeAgeFormValue(form.age),
    contractType: form.contractType,
   };
 
@@ -249,14 +262,22 @@ export default function PersonalInfo() {
        placeholder="https://linkedin.com/in/..."
       />
 
-      <Input
-       label={t("resume.personalInfo.age")}
-       name="age"
-       type="number"
-       value={form.age}
-       onChange={handleChange}
-       placeholder="Ex : 25"
-      />
+      <div>
+       <Input
+        label={t("resume.personalInfo.age")}
+        name="age"
+        type="text"
+        inputMode="text"
+        value={form.age}
+        onChange={handleChange}
+        placeholder={t("resume.personalInfo.agePlaceholder")}
+       />
+       {ageValidationError && (
+        <p className="mt-2 text-sm text-red-400">
+         {t("resume.personalInfo.ageFormatError")}
+        </p>
+       )}
+      </div>
      </div>
 
      <div className="mt-12">

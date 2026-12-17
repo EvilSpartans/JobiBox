@@ -41,7 +41,8 @@
    "templateFilter_confirmed": "تایید شوی مسلک CV",
    "templateFilter_experienced": "تجربه لرونکی مسلک CV",
    "templateFilter_skills": "د مهارتونو او ځانګړتیاوو تمرکز CV",
-   "templateFilter_no_photo": "پرته له عکس"
+   "templateFilter_no_photo": "پرته له عکس",
+   "templateAts": "ATS — د استخدامي سافټویر لخوا لوستل کیدی"
   },
   "personalInfo": {
    "lastName": "تخلص *",
@@ -54,19 +55,27 @@
    "contractType": "د قرارداد ډول",
    "alternanceDuration": "د زده کړې موده",
    "alternanceStartDate": "د پیل نیټه",
-   "licenses": "جواز"
+   "licenses": "جواز",
+   "agePlaceholder": "21 یا ورځ/میاشت/کال",
+   "ageFormatError": "د ۱۴ او ۱۲۰ کلونو ترمنځ عمر یا د زیږیدو نیټه ولیکئ."
   },
   "skills": {
    "languagesTitle": "خبرې کیدونکې ژبې",
    "languagesHint": "ژبه او کچه وټاکئ (اعظمي ۵).",
    "chooseLanguage": "ژبه وټاکئ",
    "level": "کچه",
-   "languageLevels": ["مبتدئ", "متوسط", "متقدم", "ثنائي اللغة", "لغة أم"],
+   "languageLevels": [
+    "مبتدئ",
+    "متوسط",
+    "متقدم",
+    "ثنائي اللغة",
+    "لغة أم"
+   ],
    "noLanguage": "تر اوسه ژبه نده ټاکل شوې",
    "hardSkills": "تخنیکي مهارتونه",
    "softSkills": "شخصي مهارتونه",
-   "hardSkillsHint": "برخه + تر ۶ تخنیکي مهارتونو.",
-   "softSkillsHint": "تر ۶ شخصي ځانګړتیاوو پورې.",
+   "hardSkillsHint": "ساحه + تر ۱۰ پورې تخنیکي مهارتونه.",
+   "softSkillsHint": "تر ۱۰ پورې نرم مهارتونه وټاکئ.",
    "chooseDomain": "د فعالیت برخه وټاکئ",
    "customSkill": "دودیز مهارت",
    "selectDomain": "برخه وټاکئ",
@@ -128,7 +137,9 @@
    "audioMicError": "مایکروفون ته لاسرسی نشي. اجازې وګورئ او بیا هڅه وکړئ.",
    "audioGenericError": "یوه تېروتنه رامنځته شوه. بیا هڅه وکړئ.",
    "cancel": "لغوه",
-   "replace": "بدلول"
+   "replace": "بدلول",
+   "skipStep": "دا مرحله تېرول",
+   "addManually": "په لاسي توګه زیاتول"
   },
   "finalization": {
    "congrats": "مبارک شه!",
@@ -194,16 +205,29 @@
    "createResumePhoto": "د رزومې انځور جوړ کړئ",
    "createVideoPhoto": "د ویډیو انځور جوړ کړئ",
    "descriptionResumePhoto": "دا انځور په کاغذي رزومه کې.",
-   "descriptionVideoPhoto": "دا به د ویډیو کوچنی انځور وي."
+   "descriptionVideoPhoto": "دا به د ویډیو کوچنی انځور وي.",
+   "useProfilePhoto": "د خپل پروفایل انځور وکاروئ",
+   "removePhoto": "انځور له CV لرې کړئ",
+   "cropTitle": "انځور پرې کول (مربع)",
+   "cropRetry": "بیا",
+   "cropValidate": "تایید",
+   "cropZoom": "زوم",
+   "confirmResumePhoto": "دا انځور په CV کې وکاروئ؟",
+   "confirmVideoPhoto": "دا انځور د کوچني انځور په توګه؟",
+   "lookAtCamera": "کیمرې ته وګورئ او مسکا وکړئ 🙂",
+   "cameraLoading": "کیمره پیلېږي…",
+   "takePhoto": "انځور واخلئ",
+   "yes": "هو",
+   "no": "نه"
   },
   "interests": {
    "title": "علاقې",
-   "hint": "شوقونه اضافه کړئ (اعظمي ۵).",
+   "hint": "خوښې او شوقونه زیات کړئ.",
    "placeholder": "مثال: لوستل، موسیقي...",
    "noInterests": "علاقه نده",
    "noNetworks": "ټولنیز شبکه نشته",
    "socialMedia": "ټولنیز شبکې",
-   "socialMediaHint": "پلیټفارم او URL (اعظمي ۵).",
+   "socialMediaHint": "پلیټفارم او URL.",
    "platform": "پلیټفارم (LinkedIn)",
    "url": "URL",
    "validate": "تایید",
@@ -211,6 +235,14 @@
    "licenses": "جواز",
    "other": "نور (آزاد متن)",
    "otherPlaceholder": "اضافي معلومات..."
+  },
+  "adapt": {
+   "overflowTitle": "منځپانګه یوه پاڼه څخه زیاته ده",
+   "overflowSubtitle": "اوسنی متن کچه لږه یوه پاڼه څخه زیاته کوي. کولی شئ کچه کمې کړئ یا هماغه وساتئ.",
+   "underfillTitle": "ډیر تش ځای",
+   "underfillSubtitle": "ستاسو CV ډیر تش ځای پریږدي. کولی شئ متن لږ غښتي کړئ.",
+   "applySize": "اندازه {{label}} پلي کړئ",
+   "keep": "ساتل"
   }
  },
  "common": {
@@ -234,5 +266,88 @@
   "zh": "چینایي",
   "hi": "هندي",
   "ko": "کوريايي"
+ },
+ "bdpia": {
+  "homeTitle": "د مصنوعي ځیرکتیا د موقعیت ارزونه",
+  "homeSubtitle": "خپلې پیاوړتیاوې او مناسب مهارې ومومئ.",
+  "landing": {
+   "title": "د موقعیت ارزونه",
+   "subtitle": "د لارې د پیل لپاره خپل لارښود وټاکئ.",
+   "intro": "تفاعلي پوښتنلیک د ځان د ښه پیژندنې او مناسبو مسلکي لارو د موندلو لپاره.",
+   "mascotMarcus": "مارکس",
+   "mascotMarcusDesc": "منظم لاره، د لومړۍ پلټنې لپاره مناسبه.",
+   "mascotLouis": "لوئس",
+   "mascotLouisDesc": "ژوره لاره د شخصي پوښتنو سره.",
+   "continue": "دوام"
+  },
+  "mode": {
+   "title": "کچه وټاکئ",
+   "intro": "تاسو {{mascot}} وټاکه. مناسب حالت وټاکئ.",
+   "standardTitle": "معیاري",
+   "standardDuration": "~۱۸ دقیقې",
+   "standardDesc": "۳ برخې د روښانه پروفایل لپاره.",
+   "standardDetail": "بشپړ راپور ستاسو په Jobissim حساب کې.",
+   "advancedTitle": "پرمختللی",
+   "advancedDuration": "~۲۵ دقیقې",
+   "advancedDesc": "۴ برخې له وړتیاوو او ژورې تحلیل سره.",
+   "advancedDetail": "تفصیلي ارزونه او مسلکي وړاندیزونه.",
+   "recommended": "وړاندیز شوی",
+   "back": "شاته",
+   "start": "ارزونه پیل کړئ",
+   "starting": "چمتو کېږي…"
+  },
+  "progress": {
+   "step": "ګام {{current}} / {{total}}",
+   "question": "پوښتنه {{current}} / {{total}}"
+  },
+  "question": {
+   "continue": "دوام",
+   "validate": "تایید",
+   "next": "راتلونکی",
+   "finish": "پای",
+   "yes": "هو",
+   "no": "نه",
+   "categoryLabel": "کټګوري {{n}}",
+   "estimatedDuration": "اټکل شوې موده: {{duration}}",
+   "selectRange": "له {{min}} تر {{max}} توکي وټاکئ",
+   "swipeProgress": "بیان {{current}} / {{total}}",
+   "duelProgress": "سیالي {{current}} / {{total}}",
+   "duelHint": "هغه اختیار وټاکئ چې تاسو ښیې.",
+   "prevDuel": "پخوانۍ سیالي",
+   "scenarioProgress": "حالت {{current}} / {{total}}",
+   "prevScenario": "پخوانی حالت",
+   "prevQuestion": "پخوانۍ پوښتنه",
+   "prevExercise": "پخوانی تمرین",
+   "aptMatrixHint": "په جدول کې گم شوې ارزښت ومومئ.",
+   "aptSeriesHint": "کوم شمېره لړۍ بشپړوي؟",
+   "aptVerbalHint": "سم ځواب وټاکئ.",
+   "louisJobHint": "هدف مهاره یا سکتور ولیکئ.",
+   "louisJobLabel": "هدف مهاره",
+   "louisJobPlaceholder": "لکه: برقیکار، پلور، پاملرنه…",
+   "generatingTitle": "راتلونکی برخه چمتو کېږي…",
+   "generatingHint": "لږ وخت ونیسئ.",
+   "louisJobRequired": "هغه مسلک وښیئ چې موافقت ازموئ غواړئ.",
+   "sliderRather": "ډیر: {{label}}",
+   "sliderBetween": "د دواړو ترمنځ"
+  },
+  "final": {
+   "title": "ارزونه خوندي شوه",
+   "message": "ستاسو ارزونه ستاسو په Jobissim حساب کې خوندي ده.",
+   "hint": "د لیدلو او مشاور سره د شریکولو لپاره Jobissim ته ننوځئ.",
+   "home": "کور ته راستنیدل",
+   "error": "ارزونه بشپړه نه شوه. بیا هڅه وکړئ.",
+   "retry": "بیا هڅه"
+  },
+  "error": {
+   "accessDenied": "دا حساب د دې کیوسک بنسټ سره تړلی نه دی. پدې کیوسک کې حساب جوړ کړئ یا مرسته وغواړئ.",
+   "backHome": "کور ته راستنیدل"
+  },
+  "mascot": {
+   "speaking": "خبرې کوي…",
+   "muted": "غږ بند شوی",
+   "guide": "لارښود",
+   "unmuteTitle": "غږ فعال کړئ",
+   "muteTitle": "غږ بند کړئ"
+  }
  }
 }

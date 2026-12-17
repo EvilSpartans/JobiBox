@@ -41,7 +41,8 @@
    "templateFilter_confirmed": "Onaylanmış kariyer CV",
    "templateFilter_experienced": "Deneyimli kariyer CV",
    "templateFilter_skills": "Yetkinlik ve nitelik odaklı CV",
-   "templateFilter_no_photo": "Fotoğrafsız"
+   "templateFilter_no_photo": "Fotoğrafsız",
+   "templateAts": "ATS — işe alım yazılımları tarafından okunabilir"
   },
   "personalInfo": {
    "lastName": "Soyad *",
@@ -54,19 +55,27 @@
    "contractType": "Aranan sözleşme türü",
    "alternanceDuration": "Staj süresi",
    "alternanceStartDate": "Başlangıç tarihi",
-   "licenses": "Ehliyet"
+   "licenses": "Ehliyet",
+   "agePlaceholder": "21 veya GG/AA/YYYY",
+   "ageFormatError": "14–120 arası yaş veya GG/AA/YYYY doğum tarihi girin."
   },
   "skills": {
    "languagesTitle": "Konuşulan diller",
    "languagesHint": "Bir dil ve seviye seçin (en fazla 5).",
    "chooseLanguage": "Dil seçin",
    "level": "Seviye",
-   "languageLevels": ["Başlangıç", "Orta", "İleri", "İki dilli", "Ana dili"],
+   "languageLevels": [
+    "Başlangıç",
+    "Orta",
+    "İleri",
+    "İki dilli",
+    "Ana dili"
+   ],
    "noLanguage": "Henüz dil seçilmedi",
    "hardSkills": "Teknik beceriler",
    "softSkills": "Kişisel beceriler",
-   "hardSkillsHint": "Alan + en fazla 6 teknik beceri.",
-   "softSkillsHint": "En fazla 6 kişisel nitelik seçin.",
+   "hardSkillsHint": "Alan + en fazla 10 teknik beceri.",
+   "softSkillsHint": "En fazla 10 sosyal beceri seçin.",
    "chooseDomain": "Faaliyet alanı seç",
    "customSkill": "Özel beceri",
    "selectDomain": "Becerileri görmek için alan seçin",
@@ -128,7 +137,9 @@
    "audioMicError": "Mikrofona erişilemiyor. İzinleri kontrol edip tekrar deneyin.",
    "audioGenericError": "Bir hata oluştu. Lütfen tekrar deneyin.",
    "cancel": "İptal",
-   "replace": "Değiştir"
+   "replace": "Değiştir",
+   "skipStep": "Bu adımı atla",
+   "addManually": "Elle ekle"
   },
   "finalization": {
    "congrats": "Gratulacje!",
@@ -194,16 +205,29 @@
    "createResumePhoto": "CV fotoğrafımı oluştur",
    "createVideoPhoto": "Video CV fotoğrafımı oluştur",
    "descriptionResumePhoto": "Bu fotoğraf kağıt CV'nizde kullanılacak.",
-   "descriptionVideoPhoto": "Bu görsel videonuzun küçük resmi olacak."
+   "descriptionVideoPhoto": "Bu görsel videonuzun küçük resmi olacak.",
+   "useProfilePhoto": "Profil fotoğrafımı kullan",
+   "removePhoto": "CV'den fotoğrafı kaldır",
+   "cropTitle": "Fotoğrafı kırp (kare)",
+   "cropRetry": "Tekrar",
+   "cropValidate": "Onayla",
+   "cropZoom": "Yakınlaştır",
+   "confirmResumePhoto": "Bu fotoğraf CV'de kullanılsın mı?",
+   "confirmVideoPhoto": "Bu fotoğraf küçük resim olsun mu?",
+   "lookAtCamera": "Kameraya bakın ve gülümseyin 🙂",
+   "cameraLoading": "Kamera başlatılıyor…",
+   "takePhoto": "Fotoğraf çek",
+   "yes": "Evet",
+   "no": "Hayır"
   },
   "interests": {
    "title": "İlgi alanları",
-   "hint": "Hobilerinizi ekleyin (en fazla 5).",
+   "hint": "Hobilerinizi ve ilgi alanlarınızı ekleyin.",
    "placeholder": "Örn: okuma, yürüyüş, müzik...",
    "noInterests": "İlgi alanı eklenmedi",
    "noNetworks": "Sosyal ağ eklenmedi",
    "socialMedia": "Sosyal ağlar",
-   "socialMediaHint": "Platform ve URL (en fazla 5).",
+   "socialMediaHint": "Platform ve URL.",
    "platform": "Platform (örn. LinkedIn)",
    "url": "URL",
    "validate": "Onayla",
@@ -211,6 +235,14 @@
    "licenses": "Ehliyet",
    "other": "Diğer (serbest metin)",
    "otherPlaceholder": "Ek bilgiler..."
+  },
+  "adapt": {
+   "overflowTitle": "İçerik bir sayfayı aşıyor",
+   "overflowSubtitle": "Mevcut metin boyutu bir sayfayı hafifçe aşıyor. Metin boyutunu küçültebilir veya mevcut düzeni koruyabilirsiniz.",
+   "underfillTitle": "Çok boş alan",
+   "underfillSubtitle": "CV'niz sayfada çok boş alan bırakıyor. Metin boyutunu biraz artırabilirsiniz.",
+   "applySize": "{{label}} boyutunu uygula",
+   "keep": "Koru"
   }
  },
  "common": {
@@ -234,5 +266,88 @@
   "zh": "Çince",
   "hi": "Hintçe",
   "ko": "Korece"
+ },
+ "bdpia": {
+  "homeTitle": "Yapay zekâ konumlandırma değerlendirmesi",
+  "homeSubtitle": "Güçlü yönlerini ve sana uygun meslekleri keşfet.",
+  "landing": {
+   "title": "Konumlandırma değerlendirmesi",
+   "subtitle": "Yola başlamak için rehberini seç.",
+   "intro": "Kendini daha iyi tanımak ve profiline uygun kariyer yollarını keşfetmek için etkileşimli anket.",
+   "mascotMarcus": "Marcus",
+   "mascotMarcusDesc": "Yapılandırılmış rota, ilk keşif için ideal.",
+   "mascotLouis": "Louis",
+   "mascotLouisDesc": "Kişiselleştirilmiş sorularla derinlemesine rota.",
+   "continue": "Devam"
+  },
+  "mode": {
+   "title": "Seviyeni seç",
+   "intro": "{{mascot}} seçtin. Sana uygun modu belirle.",
+   "standardTitle": "Standart",
+   "standardDuration": "~18 dk",
+   "standardDesc": "Profilinin net görünümü için 3 kategori.",
+   "standardDetail": "Jobissim hesabında tam rapor.",
+   "advancedTitle": "Gelişmiş",
+   "advancedDuration": "~25 dk",
+   "advancedDesc": "Yetenekler ve derin analiz içeren 4 kategori.",
+   "advancedDetail": "Ayrıntılı değerlendirme ve meslek önerileri.",
+   "recommended": "Önerilen",
+   "back": "Geri",
+   "start": "Değerlendirmeyi başlat",
+   "starting": "Hazırlanıyor…"
+  },
+  "progress": {
+   "step": "Adım {{current}} / {{total}}",
+   "question": "Soru {{current}} / {{total}}"
+  },
+  "question": {
+   "continue": "Devam",
+   "validate": "Onayla",
+   "next": "İleri",
+   "finish": "Bitir",
+   "yes": "Evet",
+   "no": "Hayır",
+   "categoryLabel": "Kategori {{n}}",
+   "estimatedDuration": "Tahmini süre: {{duration}}",
+   "selectRange": "{{min}} ile {{max}} arasında seç",
+   "swipeProgress": "İfade {{current}} / {{total}}",
+   "duelProgress": "Düello {{current}} / {{total}}",
+   "duelHint": "Sana en uygun seçeneği işaretle.",
+   "prevDuel": "Önceki düello",
+   "scenarioProgress": "Durum {{current}} / {{total}}",
+   "prevScenario": "Önceki durum",
+   "prevQuestion": "Önceki soru",
+   "prevExercise": "Önceki alıştırma",
+   "aptMatrixHint": "Tabloda eksik değeri bul.",
+   "aptSeriesHint": "Seriyi hangi sayı tamamlar?",
+   "aptVerbalHint": "Doğru cevabı seç.",
+   "louisJobHint": "Hedeflediğin meslek veya alanı yaz.",
+   "louisJobLabel": "Hedef meslek",
+   "louisJobPlaceholder": "Örn. elektrikçi, perakende, bakım…",
+   "generatingTitle": "Sonraki bölüm hazırlanıyor…",
+   "generatingHint": "Bu biraz sürebilir. Lütfen bekle.",
+   "louisJobRequired": "Uyumluluğunu test etmek istediğin mesleği belirt.",
+   "sliderRather": "Daha çok: {{label}}",
+   "sliderBetween": "İkisi arasında"
+  },
+  "final": {
+   "title": "Değerlendirme kaydedildi",
+   "message": "Değerlendirmen Jobissim hesabına kaydedildi.",
+   "hint": "Görüntülemek ve danışmanınla paylaşmak için Jobissim'e giriş yap.",
+   "home": "Ana sayfaya dön",
+   "error": "Değerlendirme tamamlanamadı. Tekrar dene.",
+   "retry": "Tekrar dene"
+  },
+  "error": {
+   "accessDenied": "Bu hesap bu istasyonun kurumuyla bağlı değil. İstasyonda hesap oluştur veya yardım iste.",
+   "backHome": "Ana sayfaya dön"
+  },
+  "mascot": {
+   "speaking": "Konuşuyor…",
+   "muted": "Ses kapalı",
+   "guide": "Rehber",
+   "unmuteTitle": "Sesi aç",
+   "muteTitle": "Sesi kapat"
+  }
  }
 }

@@ -18,6 +18,7 @@ import citySlice from "./slices/citySlice";
 import softSkillSlice from "./slices/softSkillSlice";
 import ResumeSlice from "./slices/resumeSlice";
 import interviewSimulationSlice from "./slices/interviewSimulationSlice";
+import bdpiaSlice from "./slices/bdpiaSlice";
 
 // saveUserOnlyFilter
 const saveUserOnlyFilter = createFilter("user", ["user"]);
@@ -46,6 +47,7 @@ const rootReducer = combineReducers({
   softSkill: softSkillSlice,
   resume: ResumeSlice,
   interviewSimulation: interviewSimulationSlice,
+  bdpia: bdpiaSlice,
 });
 
 const persistedReducer = persistReducer(persistConfig, rootReducer);

@@ -3,7 +3,8 @@
  * Utilise position:absolute pour ne pas déformer le layout (comme sur le front Angular).
  */
 
-const A4_HEIGHT = 1123;
+export const A4_HEIGHT = 1123;
+export const PREVIEW_A4_WIDTH = 794;
 const SEPARATOR_HEIGHT = 28;
 
 /**

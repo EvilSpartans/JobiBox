@@ -185,7 +185,7 @@ export default function SkillsAndLanguages() {
    if (prev.includes(label)) {
     return prev.filter((s) => s !== label);
    }
-   if (prev.length >= 6) return prev; // limite conseillée
+   if (prev.length >= 10) return prev;
    return [...prev, label];
   });
  };
@@ -206,8 +206,7 @@ export default function SkillsAndLanguages() {
    return;
   }
 
-  // limite 5 compétences
-  if (selectedSkills.length >= 6) return;
+  if (selectedSkills.length >= 10) return;
 
   // ajout en tête de la liste visible
   setAvailableSkills((prev) => [
@@ -234,7 +233,7 @@ export default function SkillsAndLanguages() {
    if (prev.includes(label)) {
     return prev.filter((s) => s !== label);
    }
-   if (prev.length >= 6) return prev;
+   if (prev.length >= 10) return prev;
    return [...prev, label];
   });
  };
@@ -248,7 +247,7 @@ export default function SkillsAndLanguages() {
    return;
   }
 
-  if (softSkills.length >= 6) return;
+  if (softSkills.length >= 10) return;
 
   // push dans la liste affichée (COMME SAVOIR-FAIRE)
   setAvailableSoftSkills((prev) => [
@@ -458,7 +457,7 @@ export default function SkillsAndLanguages() {
            onChange={setCustomSkill}
            placeholder={t("resume.skills.customSkill")}
            onAdd={addCustomSkill}
-           maxItems={6}
+           maxItems={10}
            currentCount={selectedSkills.length}
           />
          </div>
@@ -487,7 +486,7 @@ export default function SkillsAndLanguages() {
               <input
                type="checkbox"
                checked={checked}
-               disabled={!checked && selectedSkills.length >= 6}
+               disabled={!checked && selectedSkills.length >= 10}
                onChange={() => toggleSkill(skill.name)}
                className="h-5 w-5 text-emerald-500"
               />
@@ -518,7 +517,7 @@ export default function SkillsAndLanguages() {
           onChange={setSoftSkillInput}
           placeholder={t("resume.skills.searchSoftSkill")}
           onAdd={addCustomSoftSkill}
-          maxItems={6}
+          maxItems={10}
           currentCount={softSkills.length}
          />
         </div>
@@ -553,7 +552,7 @@ export default function SkillsAndLanguages() {
                <input
                 type="checkbox"
                 checked={checked}
-                disabled={!checked && softSkills.length >= 6}
+                disabled={!checked && softSkills.length >= 10}
                 onChange={() => toggleSoftSkill(skill.name)}
                 className="h-5 w-5 text-emerald-500"
                />
@@ -568,7 +567,7 @@ export default function SkillsAndLanguages() {
          {/* ===== SÉLECTION ===== */}
          <div className="h-[240px] rounded-2xl bg-white/5 border border-white/10 p-4 flex flex-col">
           <h4 className="text-sm font-semibold text-gray-300 mb-3">
-           {t("resume.skills.selection")} ({softSkills.length}/6)
+           {t("resume.skills.selection")} ({softSkills.length}/10)
           </h4>
 
           {softSkills.length === 0 ? (

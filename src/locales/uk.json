@@ -41,7 +41,8 @@
    "templateFilter_confirmed": "CV підтверджена кар'єра",
    "templateFilter_experienced": "CV досвідчена кар'єра",
    "templateFilter_skills": "CV з акцентом на компетенції та якості",
-   "templateFilter_no_photo": "Без фото"
+   "templateFilter_no_photo": "Без фото",
+   "templateAts": "ATS — читабельний для рекрутингового ПЗ"
   },
   "personalInfo": {
    "lastName": "Прізвище *",
@@ -54,19 +55,27 @@
    "contractType": "Бажаний тип контракту",
    "alternanceDuration": "Тривалість навчання",
    "alternanceStartDate": "Дата початку",
-   "licenses": "Посвідчення"
+   "licenses": "Посвідчення",
+   "agePlaceholder": "21 або ДД/ММ/РРРР",
+   "ageFormatError": "Вкажіть вік від 14 до 120 або дату народження ДД/ММ/РРРР."
   },
   "skills": {
    "languagesTitle": "Мови",
    "languagesHint": "Оберіть мову та рівень (макс. 5).",
    "chooseLanguage": "Обрати мову",
    "level": "Рівень",
-   "languageLevels": ["Початковий", "Середній", "Просунутий", "Двомовний", "Рідна мова"],
+   "languageLevels": [
+    "Початковий",
+    "Середній",
+    "Просунутий",
+    "Двомовний",
+    "Рідна мова"
+   ],
    "noLanguage": "Мову не обрано",
    "hardSkills": "Тверді навички",
    "softSkills": "М'які навички",
-   "hardSkillsHint": "Сфера + до 6 технічних навичок.",
-   "softSkillsHint": "Оберіть до 6 особистих якостей.",
+   "hardSkillsHint": "Сфера + до 10 технічних навичок.",
+   "softSkillsHint": "Оберіть до 10 soft skills.",
    "chooseDomain": "Обрати сферу діяльності",
    "customSkill": "Власна навичка",
    "selectDomain": "Оберіть сферу, щоб побачити навички",
@@ -128,7 +137,9 @@
    "audioMicError": "Немає доступу до мікрофона. Перевірте дозволи та спробуйте знову.",
    "audioGenericError": "Сталася помилка. Спробуйте ще раз.",
    "cancel": "Скасувати",
-   "replace": "Замінити"
+   "replace": "Замінити",
+   "skipStep": "Пропустити цей крок",
+   "addManually": "Додати вручну"
   },
   "finalization": {
    "congrats": "Gratulacje!",
@@ -194,16 +205,29 @@
    "createResumePhoto": "Створити фото для CV",
    "createVideoPhoto": "Створити фото для відео CV",
    "descriptionResumePhoto": "Це фото буде на паперовому CV.",
-   "descriptionVideoPhoto": "Це зображення буде мініатюрою відео."
+   "descriptionVideoPhoto": "Це зображення буде мініатюрою відео.",
+   "useProfilePhoto": "Використати фото з профілю",
+   "removePhoto": "Прибрати фото з CV",
+   "cropTitle": "Обрізати фото (квадрат)",
+   "cropRetry": "Повторити",
+   "cropValidate": "Підтвердити",
+   "cropZoom": "Масштаб",
+   "confirmResumePhoto": "Використати це фото для CV?",
+   "confirmVideoPhoto": "Використати як мініатюру?",
+   "lookAtCamera": "Подивіться в камеру та посміхніться 🙂",
+   "cameraLoading": "Запуск камери…",
+   "takePhoto": "Зробити фото",
+   "yes": "Так",
+   "no": "Ні"
   },
   "interests": {
    "title": "Інтереси",
-   "hint": "Додайте хобі (макс. 5).",
+   "hint": "Додайте хобі та інтереси.",
    "placeholder": "Напр.: читання, походи, музика...",
    "noInterests": "Інтереси не додані",
    "noNetworks": "Соцмережі не додані",
    "socialMedia": "Соціальні мережі",
-   "socialMediaHint": "Платформа та URL (макс. 5).",
+   "socialMediaHint": "Платформа та URL.",
    "platform": "Платформа (напр. LinkedIn)",
    "url": "URL",
    "validate": "Підтвердити",
@@ -211,6 +235,14 @@
    "licenses": "Посвідчення",
    "other": "Інше (вільний текст)",
    "otherPlaceholder": "Додаткова інформація..."
+  },
+  "adapt": {
+   "overflowTitle": "Вміст не поміщається на одну сторінку",
+   "overflowSubtitle": "Поточний розмір тексту трохи перевищує одну сторінку. Можна зменшити розмір або залишити як є.",
+   "underfillTitle": "Багато вільного місця",
+   "underfillSubtitle": "CV залишає багато порожнього місця. Можна трохи збільшити розмір тексту.",
+   "applySize": "Застосувати розмір {{label}}",
+   "keep": "Залишити"
   }
  },
  "common": {
@@ -234,5 +266,88 @@
   "zh": "Китайська",
   "hi": "Гінді",
   "ko": "Корейська"
+ },
+ "bdpia": {
+  "homeTitle": "Оцінка позиціонування ШІ",
+  "homeSubtitle": "Дізнайся свої сильні сторони та відповідні професії.",
+  "landing": {
+   "title": "Оцінка позиціонування",
+   "subtitle": "Обери супровід для старту.",
+   "intro": "Інтерактивна анкета, щоб краще пізнати себе та дослідити кар'єрні шляхи за профілем.",
+   "mascotMarcus": "Маркус",
+   "mascotMarcusDesc": "Структурований маршрут для першого знайомства.",
+   "mascotLouis": "Луї",
+   "mascotLouisDesc": "Поглиблений маршрут із персональними питаннями.",
+   "continue": "Продовжити"
+  },
+  "mode": {
+   "title": "Обери рівень",
+   "intro": "Ти обрав {{mascot}}. Обери режим.",
+   "standardTitle": "Стандарт",
+   "standardDuration": "~18 хв",
+   "standardDesc": "3 категорії для чіткого образу профілю.",
+   "standardDetail": "Повний звіт у твоєму акаунті Jobissim.",
+   "advancedTitle": "Розширений",
+   "advancedDuration": "~25 хв",
+   "advancedDesc": "4 категорії з aptitudes та глибшим аналізом.",
+   "advancedDetail": "Детальна оцінка та рекомендації щодо професій.",
+   "recommended": "Рекомендовано",
+   "back": "Назад",
+   "start": "Почати оцінку",
+   "starting": "Підготовка…"
+  },
+  "progress": {
+   "step": "Крок {{current}} / {{total}}",
+   "question": "Питання {{current}} / {{total}}"
+  },
+  "question": {
+   "continue": "Продовжити",
+   "validate": "Підтвердити",
+   "next": "Далі",
+   "finish": "Завершити",
+   "yes": "Так",
+   "no": "Ні",
+   "categoryLabel": "Категорія {{n}}",
+   "estimatedDuration": "Орієнтовний час: {{duration}}",
+   "selectRange": "Обери від {{min}} до {{max}} елементів",
+   "swipeProgress": "Твердження {{current}} / {{total}}",
+   "duelProgress": "Дуель {{current}} / {{total}}",
+   "duelHint": "Обери варіант, який тебе найбільше описує.",
+   "prevDuel": "Попередня дуель",
+   "scenarioProgress": "Ситуація {{current}} / {{total}}",
+   "prevScenario": "Попередня ситуація",
+   "prevQuestion": "Попереднє питання",
+   "prevExercise": "Попередня вправа",
+   "aptMatrixHint": "Знайди пропущене значення в сітці.",
+   "aptSeriesHint": "Яке число завершує ряд?",
+   "aptVerbalHint": "Обери правильну відповідь.",
+   "louisJobHint": "Вкажи цільову професію чи сферу.",
+   "louisJobLabel": "Цільова професія",
+   "louisJobPlaceholder": "Напр. електрик, торгівля, догляд…",
+   "generatingTitle": "Готуємо наступну частину…",
+   "generatingHint": "Зачекай кілька секунд.",
+   "louisJobRequired": "Вкажи професію, відповідність якій ти хочеш перевірити.",
+   "sliderRather": "Скоріше: {{label}}",
+   "sliderBetween": "Щось посередині"
+  },
+  "final": {
+   "title": "Оцінку збережено",
+   "message": "Твою оцінку збережено в акаунті Jobissim.",
+   "hint": "Увійди в Jobissim, щоб переглянути й поділитися з радником.",
+   "home": "На головну",
+   "error": "Не вдалося завершити оцінку. Спробуй ще раз.",
+   "retry": "Спробувати знову"
+  },
+  "error": {
+   "accessDenied": "Цей акаунт не прив'язаний до організації цієї станції. Створи акаунт на станції або звернися по допомогу.",
+   "backHome": "На головну"
+  },
+  "mascot": {
+   "speaking": "Говорить…",
+   "muted": "Звук вимкнено",
+   "guide": "Гід",
+   "unmuteTitle": "Увімкнути голос",
+   "muteTitle": "Вимкнути голос"
+  }
  }
 }

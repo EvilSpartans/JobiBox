@@ -28,9 +28,12 @@ import {
  resolveCvthequeBusinessId,
 } from "../../utils/resumeCvtheque";
 import {
+ ATS_TEMPLATE_KEY,
  buildDisplayTemplates,
  getVisibleCategoryIds,
 } from "../../utils/cvTemplateCategories";
+import { ATS_TEMPLATE_IMAGE } from "../../utils/IAResume";
+import { getCurrentLang } from "../../i18n";
 import Wheel from "@uiw/react-color-wheel";
 import GlowBackground from "../../components/resume/GlowBackground";
 
@@ -86,9 +89,28 @@ export default function Customization() {
   [designs],
  );
 
+ const atsCard = useMemo(
+  () => ({
+   key: ATS_TEMPLATE_KEY,
+   label: t("resume.customization.templateAts"),
+   image: ATS_TEMPLATE_IMAGE,
+  }),
+  [t],
+ );
+
  const filteredDesigns = useMemo(
-  () => buildDisplayTemplates(designs, templateCategoryId),
-  [designs, templateCategoryId],
+  () => buildDisplayTemplates(designs, templateCategoryId, atsCard),
+  [designs, templateCategoryId, atsCard],
+ );
+
+ const resolveTemplateForApi = useCallback(
+  (selectedKey) => {
+   if (selectedKey === ATS_TEMPLATE_KEY) {
+    return pickDefaultTemplate(resume?.template, designs);
+   }
+   return selectedKey;
+  },
+  [designs, resume?.template],
  );
 
  useEffect(() => {
@@ -99,6 +121,7 @@ export default function Customization() {
 
  const [title, setTitle] = useState("");
  const [selectedDesign, setSelectedDesign] = useState(TEMPLATES[0]?.key ?? null);
+ const isAtsSelection = selectedDesign === ATS_TEMPLATE_KEY;
  const [selectedColor, setSelectedColor] = useState("#10B981");
  const [showColorPicker, setShowColorPicker] = useState(false);
  const [fontScale, setFontScale] = useState(1.0);
@@ -126,10 +149,16 @@ export default function Customization() {
  useEffect(() => {
   if (!filteredDesigns.length) return;
   setSelectedDesign((prev) => {
+   if (resume?.ats) return ATS_TEMPLATE_KEY;
+   if (prev === ATS_TEMPLATE_KEY) return prev;
    if (filteredDesigns.some((d) => d.key === prev)) return prev;
-   return pickDefaultTemplate(resume?.template, filteredDesigns);
+   const tpl = pickDefaultTemplate(
+    resume?.template,
+    designs,
+   );
+   return filteredDesigns.some((d) => d.key === tpl) ? tpl : filteredDesigns[1]?.key ?? filteredDesigns[0]?.key;
   });
- }, [resume?.id, resume?.template, filteredDesigns]);
+ }, [resume?.id, resume?.ats, resume?.template, filteredDesigns, designs]);
 
  useEffect(() => {
   const idx = filteredDesigns.findIndex((d) => d.key === selectedDesign);
@@ -233,7 +262,9 @@ export default function Customization() {
 
   const resolvedKey = filteredDesigns.some((d) => d.key === selectedDesign)
    ? selectedDesign
-   : pickDefaultTemplate(resume?.template, filteredDesigns);
+   : resume?.ats
+     ? ATS_TEMPLATE_KEY
+     : pickDefaultTemplate(resume?.template, designs);
 
   const idx = filteredDesigns.findIndex((d) => d.key === resolvedKey);
   const target = idx >= 0 ? idx : 0;
@@ -267,11 +298,12 @@ export default function Customization() {
    alternanceDuration: resume?.alternanceDuration || "",
    alternanceStartDate: resume?.alternanceStartDate || "",
    title,
-   template: selectedDesign,
+   template: resolveTemplateForApi(selectedDesign),
    mainColor: colorToSave,
    fontScale,
+   ats: isAtsSelection,
   }),
-  [resume, title, selectedDesign, colorToSave, fontScale],
+  [resume, title, selectedDesign, colorToSave, fontScale, resolveTemplateForApi, isAtsSelection],
  );
 
  const handleNavigate = async (step, direction) => {
@@ -302,9 +334,11 @@ export default function Customization() {
     createResume({
      token,
      title,
-     template: selectedDesign,
+     template: resolveTemplateForApi(selectedDesign),
      mainColor: colorToSave,
      fontScale,
+     ats: isAtsSelection,
+     locale: getCurrentLang(),
     }),
    );
 
@@ -443,6 +477,14 @@ export default function Customization() {
             alt={design.label}
             className="max-w-full max-h-full object-contain"
            />
+           {design.key === ATS_TEMPLATE_KEY && (
+            <span
+             className="absolute top-2 left-2 px-2 py-0.5 rounded text-xs font-bold bg-emerald-600 text-white shadow"
+             aria-hidden="true"
+            >
+             ATS
+            </span>
+           )}
            {selectedTemplateIndex === index && (
             <div className="absolute inset-0 bg-emerald-500/10 pointer-events-none" />
            )}

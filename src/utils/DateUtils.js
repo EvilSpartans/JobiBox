@@ -243,3 +243,34 @@ export const formatDDMMYYYY = (date) => {
  const [y, m, d] = date.split("-");
  return `${d}-${m}-${y}`;
 };
+
+/** Âge (14–120) ou date de naissance JJ/MM/AAAA sur le CV. */
+export function validateResumeAgeOrBirthDate(raw) {
+ if (raw === null || raw === undefined || String(raw).trim() === "") {
+  return null;
+ }
+ const v = String(raw).trim();
+ if (/^\d+$/.test(v)) {
+  const n = Number(v);
+  if (n >= 14 && n <= 120) return null;
+  return "resumeAgeFormat";
+ }
+ if (/^(0[1-9]|[12]\d|3[01])\/(0[1-9]|1[0-2])\/(19|20)\d{2}$/.test(v)) {
+  const [d, m, y] = v.split("/").map((x) => parseInt(x, 10));
+  const dt = new Date(y, m - 1, d);
+  if (dt.getFullYear() === y && dt.getMonth() === m - 1 && dt.getDate() === d) {
+   return null;
+  }
+ }
+ return "resumeAgeFormat";
+}
+
+export function normalizeResumeAgeFormValue(age) {
+ if (age === null || age === undefined || age === "") {
+  return "";
+ }
+ if (typeof age === "number" && Number.isFinite(age)) {
+  return String(age);
+ }
+ return String(age).trim();
+}

@@ -41,7 +41,8 @@
    "templateFilter_confirmed": "Mid-career CV",
    "templateFilter_experienced": "Experienced career CV",
    "templateFilter_skills": "Skills & qualities focused CV",
-   "templateFilter_no_photo": "No photo"
+   "templateFilter_no_photo": "No photo",
+   "templateAts": "ATS — readable by recruitment software"
   },
   "personalInfo": {
    "lastName": "Last name *",
@@ -54,19 +55,27 @@
    "contractType": "Type of contract sought",
    "alternanceDuration": "Apprenticeship duration",
    "alternanceStartDate": "Start date",
-   "licenses": "Driving license"
+   "licenses": "Driving license",
+   "agePlaceholder": "21 or DD/MM/YYYY",
+   "ageFormatError": "Enter an age between 14 and 120, or a birth date as DD/MM/YYYY."
   },
   "skills": {
    "languagesTitle": "Spoken languages",
    "languagesHint": "Choose a language then its level (max 5).",
    "chooseLanguage": "Choose a language",
    "level": "Level",
-   "languageLevels": ["Beginner", "Intermediate", "Proficient", "Bilingual", "Native"],
+   "languageLevels": [
+    "Beginner",
+    "Intermediate",
+    "Proficient",
+    "Bilingual",
+    "Native"
+   ],
    "noLanguage": "No language selected yet",
    "hardSkills": "Hard skills",
    "softSkills": "Soft skills",
-   "hardSkillsHint": "Domain + up to 6 technical skills.",
-   "softSkillsHint": "Select up to 6 personal qualities.",
+   "hardSkillsHint": "Field + up to 10 technical skills.",
+   "softSkillsHint": "Select up to 10 soft skills.",
    "chooseDomain": "Choose a field of activity",
    "customSkill": "Custom skill",
    "selectDomain": "Select a domain to see skills",
@@ -128,7 +137,9 @@
    "audioMicError": "Unable to access the microphone. Check permissions and try again.",
    "audioGenericError": "An error occurred. Please try again.",
    "cancel": "Cancel",
-   "replace": "Replace"
+   "replace": "Replace",
+   "skipStep": "Skip this step",
+   "addManually": "Add manually"
   },
   "finalization": {
    "congrats": "Congratulations!",
@@ -194,16 +205,29 @@
    "createResumePhoto": "Create my CV photo",
    "createVideoPhoto": "Create my CV video photo",
    "descriptionResumePhoto": "This photo will be used on your paper CV.",
-   "descriptionVideoPhoto": "This image will be displayed as the thumbnail of your video."
+   "descriptionVideoPhoto": "This image will be displayed as the thumbnail of your video.",
+   "useProfilePhoto": "Use my profile photo",
+   "removePhoto": "Remove photo from CV",
+   "cropTitle": "Crop photo (square)",
+   "cropRetry": "Retake",
+   "cropValidate": "Confirm",
+   "cropZoom": "Zoom",
+   "confirmResumePhoto": "Use this photo for your CV?",
+   "confirmVideoPhoto": "Use this photo as the thumbnail?",
+   "lookAtCamera": "Look at the camera and smile 🙂",
+   "cameraLoading": "Starting camera…",
+   "takePhoto": "Take photo",
+   "yes": "Yes",
+   "no": "No"
   },
   "interests": {
    "title": "Interests",
-   "hint": "Add your hobbies and passions (max 5).",
+   "hint": "Add your hobbies and passions.",
    "placeholder": "E.g.: Reading, hiking, music...",
    "noInterests": "No interest added",
    "noNetworks": "No social network added",
    "socialMedia": "Social networks",
-   "socialMediaHint": "Platform and URL (max 5).",
+   "socialMediaHint": "Platform and URL.",
    "platform": "Platform (e.g. LinkedIn)",
    "url": "URL",
    "validate": "Validate",
@@ -211,6 +235,97 @@
    "licenses": "Driving license",
    "other": "Other (free text)",
    "otherPlaceholder": "Additional information..."
+  },
+  "adapt": {
+   "overflowTitle": "Content exceeds one page",
+   "overflowSubtitle": "The current text size slightly overflows one page. You can reduce the text size to fit on one page, or keep the current layout.",
+   "underfillTitle": "Lots of empty space",
+   "underfillSubtitle": "Your CV leaves a lot of empty space on the page. You can slightly increase the text size for better balance.",
+   "applySize": "Apply size {{label}}",
+   "keep": "Keep"
+  }
+ },
+ "bdpia": {
+  "homeTitle": "AI career positioning assessment",
+  "homeSubtitle": "Discover your strengths and jobs that fit you.",
+  "landing": {
+   "title": "Positioning assessment",
+   "subtitle": "Choose your guide to start the journey.",
+   "intro": "An interactive questionnaire to know yourself better and explore career paths suited to your profile.",
+   "mascotMarcus": "Marcus",
+   "mascotMarcusDesc": "Structured path, ideal for a first exploration.",
+   "mascotLouis": "Louis",
+   "mascotLouisDesc": "In-depth path with personalised questions.",
+   "continue": "Continue"
+  },
+  "mode": {
+   "title": "Choose your level",
+   "intro": "You chose {{mascot}}. Pick the mode that suits you.",
+   "standardTitle": "Standard",
+   "standardDuration": "~18 min",
+   "standardDesc": "3 sections for a clear view of your profile.",
+   "standardDetail": "Full report on your Jobissim account.",
+   "advancedTitle": "Advanced",
+   "advancedDuration": "~25 min",
+   "advancedDesc": "4 sections including aptitudes and deeper analysis.",
+   "advancedDetail": "Detailed assessment and job recommendations.",
+   "recommended": "Recommended",
+   "back": "Back",
+   "start": "Start assessment",
+   "starting": "Preparing…"
+  },
+  "progress": {
+   "step": "Step {{current}} / {{total}}",
+   "question": "Question {{current}} / {{total}}"
+  },
+  "question": {
+   "continue": "Continue",
+   "validate": "Confirm",
+   "next": "Next",
+   "finish": "Finish",
+   "yes": "Yes",
+   "no": "No",
+   "categoryLabel": "Category {{n}}",
+   "estimatedDuration": "Estimated time: {{duration}}",
+   "selectRange": "Choose between {{min}} and {{max}} items",
+   "swipeProgress": "Statement {{current}} / {{total}}",
+   "duelProgress": "Duel {{current}} / {{total}}",
+   "duelHint": "Pick the option that fits you best.",
+   "prevDuel": "Previous duel",
+   "scenarioProgress": "Situation {{current}} / {{total}}",
+   "prevScenario": "Previous situation",
+   "prevQuestion": "Previous question",
+   "prevExercise": "Previous exercise",
+   "aptMatrixHint": "Find the missing value in the grid.",
+   "aptSeriesHint": "Which number completes the series?",
+   "aptVerbalHint": "Choose the correct answer.",
+   "louisJobHint": "Enter the job or field you are aiming for.",
+   "louisJobLabel": "Target job",
+   "louisJobPlaceholder": "E.g. electrician, retail, care…",
+   "generatingTitle": "Preparing the next part…",
+   "generatingHint": "This may take a moment. Please wait.",
+   "louisJobRequired": "Enter the job you want to test compatibility with.",
+   "sliderRather": "Rather: {{label}}",
+   "sliderBetween": "In between"
+  },
+  "final": {
+   "title": "Assessment saved",
+   "message": "Your assessment is saved on your Jobissim account.",
+   "hint": "Sign in to Jobissim to view it and share it with your advisor.",
+   "home": "Back to home",
+   "error": "We could not finish the assessment right now. Please try again.",
+   "retry": "Try again"
+  },
+  "error": {
+   "accessDenied": "This account is not linked to this kiosk's organisation. Create an account on the kiosk or ask for help.",
+   "backHome": "Back to home"
+  },
+  "mascot": {
+   "speaking": "Speaking…",
+   "muted": "Sound off",
+   "guide": "Guide",
+   "unmuteTitle": "Turn voice on",
+   "muteTitle": "Mute voice"
   }
  },
  "common": {

@@ -41,7 +41,8 @@
    "templateFilter_confirmed": "CV carieră confirmată",
    "templateFilter_experienced": "CV carieră experimentată",
    "templateFilter_skills": "CV axat pe competențe și calități",
-   "templateFilter_no_photo": "Fără fotografie"
+   "templateFilter_no_photo": "Fără fotografie",
+   "templateAts": "ATS — lizibil de software-ul de recrutare"
   },
   "personalInfo": {
    "lastName": "Nume *",
@@ -54,19 +55,27 @@
    "contractType": "Tip contract dorit",
    "alternanceDuration": "Durata alternanței",
    "alternanceStartDate": "Data începerii",
-   "licenses": "Permis"
+   "licenses": "Permis",
+   "agePlaceholder": "21 sau ZZ/LL/AAAA",
+   "ageFormatError": "Introdu o vârstă între 14 și 120 ani sau o dată de naștere ZZ/LL/AAAA."
   },
   "skills": {
    "languagesTitle": "Limbi vorbite",
    "languagesHint": "Alege o limbă și nivelul (maxim 5).",
    "chooseLanguage": "Alege o limbă",
    "level": "Nivel",
-   "languageLevels": ["Începător", "Intermediar", "Avansat", "Bilingv", "Nativ"],
+   "languageLevels": [
+    "Începător",
+    "Intermediar",
+    "Avansat",
+    "Bilingv",
+    "Nativ"
+   ],
    "noLanguage": "Nicio limbă selectată",
    "hardSkills": "Competențe tehnice",
    "softSkills": "Abilități transversale",
-   "hardSkillsHint": "Domeniu + până la 6 competențe tehnice.",
-   "softSkillsHint": "Selectează până la 6 calități.",
+   "hardSkillsHint": "Domeniu + până la 10 competențe tehnice.",
+   "softSkillsHint": "Selectează până la 10 abilități soft.",
    "chooseDomain": "Alege un domeniu",
    "customSkill": "Competență personalizată",
    "selectDomain": "Selectează un domeniu pentru competențe",
@@ -128,7 +137,9 @@
    "audioMicError": "Nu se poate accesa microfonul. Verifică permisiunile și încearcă din nou.",
    "audioGenericError": "A apărut o eroare. Încearcă din nou.",
    "cancel": "Anulează",
-   "replace": "Înlocuiește"
+   "replace": "Înlocuiește",
+   "skipStep": "Sari peste acest pas",
+   "addManually": "Adaugă manual"
   },
   "finalization": {
    "congrats": "Felicitări!",
@@ -194,16 +205,29 @@
    "createResumePhoto": "Creează fotografia CV",
    "createVideoPhoto": "Creează fotografia CV video",
    "descriptionResumePhoto": "Această fotografie va fi folosită pe CV-ul pe hârtie.",
-   "descriptionVideoPhoto": "Această imagine va fi miniatura videoclipului."
+   "descriptionVideoPhoto": "Această imagine va fi miniatura videoclipului.",
+   "useProfilePhoto": "Folosește fotografia de profil",
+   "removePhoto": "Elimină fotografia din CV",
+   "cropTitle": "Decupează fotografia (pătrat)",
+   "cropRetry": "Reia",
+   "cropValidate": "Validează",
+   "cropZoom": "Zoom",
+   "confirmResumePhoto": "Folosești această fotografie pentru CV?",
+   "confirmVideoPhoto": "Folosești această fotografie ca miniatură?",
+   "lookAtCamera": "Privește camera și zâmbește 🙂",
+   "cameraLoading": "Pornire cameră…",
+   "takePhoto": "Fă o fotografie",
+   "yes": "Da",
+   "no": "Nu"
   },
   "interests": {
    "title": "Interese",
-   "hint": "Adaugă hobby-uri și pasiuni (maxim 5).",
+   "hint": "Adaugă hobby-uri și pasiuni.",
    "placeholder": "Ex: Lectură, drumeții, muzică...",
    "noInterests": "Niciun interes adăugat",
    "noNetworks": "Nicio rețea socială",
    "socialMedia": "Rețele sociale",
-   "socialMediaHint": "Platformă și URL (maxim 5).",
+   "socialMediaHint": "Platformă și URL.",
    "platform": "Platformă (ex. LinkedIn)",
    "url": "URL",
    "validate": "Validează",
@@ -211,6 +235,14 @@
    "licenses": "Permis",
    "other": "Altul (text liber)",
    "otherPlaceholder": "Informații suplimentare..."
+  },
+  "adapt": {
+   "overflowTitle": "Conținutul depășește o pagină",
+   "overflowSubtitle": "Dimensiunea actuală a textului depășește ușor o pagină. Poți reduce dimensiunea sau păstra aspectul actual.",
+   "underfillTitle": "Mult spațiu liber",
+   "underfillSubtitle": "CV-ul lasă mult spațiu gol. Poți mări ușor dimensiunea textului.",
+   "applySize": "Aplică dimensiunea {{label}}",
+   "keep": "Păstrează"
   }
  },
  "common": {
@@ -234,5 +266,88 @@
   "zh": "Chineză",
   "hi": "Hindi",
   "ko": "Coreeană"
+ },
+ "bdpia": {
+  "homeTitle": "Evaluare de poziționare IA",
+  "homeSubtitle": "Descoperă punctele tale forte și meseriile potrivite.",
+  "landing": {
+   "title": "Evaluare de poziționare",
+   "subtitle": "Alege însoțitorul pentru a începe.",
+   "intro": "Un chestionar interactiv pentru a te cunoaște mai bine și a explora cariere adaptate profilului tău.",
+   "mascotMarcus": "Marcus",
+   "mascotMarcusDesc": "Parcurs structurat, ideal pentru o primă explorare.",
+   "mascotLouis": "Louis",
+   "mascotLouisDesc": "Parcurs aprofundat cu întrebări personalizate.",
+   "continue": "Continuă"
+  },
+  "mode": {
+   "title": "Alege nivelul",
+   "intro": "Ai ales {{mascot}}. Selectează modul potrivit.",
+   "standardTitle": "Standard",
+   "standardDuration": "~18 min",
+   "standardDesc": "3 categorii pentru o imagine clară a profilului.",
+   "standardDetail": "Raport complet în contul tău Jobissim.",
+   "advancedTitle": "Avansat",
+   "advancedDuration": "~25 min",
+   "advancedDesc": "4 categorii cu aptitudini și analiză aprofundată.",
+   "advancedDetail": "Evaluare detaliată și recomandări de carieră.",
+   "recommended": "Recomandat",
+   "back": "Înapoi",
+   "start": "Pornește evaluarea",
+   "starting": "Se pregătește…"
+  },
+  "progress": {
+   "step": "Pasul {{current}} / {{total}}",
+   "question": "Întrebarea {{current}} / {{total}}"
+  },
+  "question": {
+   "continue": "Continuă",
+   "validate": "Validează",
+   "next": "Următorul",
+   "finish": "Finalizează",
+   "yes": "Da",
+   "no": "Nu",
+   "categoryLabel": "Categoria {{n}}",
+   "estimatedDuration": "Durată estimată: {{duration}}",
+   "selectRange": "Alege între {{min}} și {{max}} elemente",
+   "swipeProgress": "Afirmație {{current}} / {{total}}",
+   "duelProgress": "Duel {{current}} / {{total}}",
+   "duelHint": "Alege opțiunea care te reprezintă cel mai bine.",
+   "prevDuel": "Duelul anterior",
+   "scenarioProgress": "Situația {{current}} / {{total}}",
+   "prevScenario": "Situația anterioară",
+   "prevQuestion": "Întrebarea anterioară",
+   "prevExercise": "Exercițiul anterior",
+   "aptMatrixHint": "Găsește valoarea lipsă din grilă.",
+   "aptSeriesHint": "Ce număr completează seria?",
+   "aptVerbalHint": "Alege răspunsul corect.",
+   "louisJobHint": "Indică meseria sau domeniul vizat.",
+   "louisJobLabel": "Meserie vizată",
+   "louisJobPlaceholder": "Ex.: electrician, comerț, îngrijire…",
+   "generatingTitle": "Se pregătește următoarea parte…",
+   "generatingHint": "Poate dura câteva momente. Te rugăm să aștepți.",
+   "louisJobRequired": "Indică meseria al cărei compatibilitate vrei să o testezi.",
+   "sliderRather": "Mai degrabă: {{label}}",
+   "sliderBetween": "Între cele două"
+  },
+  "final": {
+   "title": "Evaluare salvată",
+   "message": "Evaluarea ta este salvată în contul tău Jobissim.",
+   "hint": "Conectează-te la Jobissim pentru a o consulta și a o partaja cu consilierul.",
+   "home": "Înapoi acasă",
+   "error": "Evaluarea nu a putut fi finalizată. Încearcă din nou.",
+   "retry": "Reîncearcă"
+  },
+  "error": {
+   "accessDenied": "Acest cont nu este legat de organizația acestei borne. Creează un cont pe bornă sau cere ajutor.",
+   "backHome": "Înapoi acasă"
+  },
+  "mascot": {
+   "speaking": "Vorbește…",
+   "muted": "Sunet oprit",
+   "guide": "Ghid",
+   "unmuteTitle": "Activează vocea",
+   "muteTitle": "Oprește vocea"
+  }
  }
 }

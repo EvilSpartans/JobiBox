@@ -15,6 +15,7 @@ import {
 } from "../../store/slices/resumeSlice";
 import { getCurrentLang } from "../../i18n";
 import {
+ RESUME_MAX_EXPERIENCES,
  SMART_GENERATION_STEP_KEYS,
  SMART_GENERATION_STEPS_CONFIG,
 } from "../../utils/IAResume";
@@ -539,9 +540,11 @@ export default function SmartGeneration() {
    };
    delete trainingToSave.__index;
 
-   const newTrainings = resume.trainings.map((t, i) =>
-    i === idx ? trainingToSave : t,
-   );
+   const base = Array.isArray(resume.trainings) ? resume.trainings : [];
+   const newTrainings =
+    idx >= base.length
+     ? [...base, trainingToSave]
+     : base.map((t, i) => (i === idx ? trainingToSave : t));
 
    await dispatch(
     updateResume({
@@ -550,6 +553,7 @@ export default function SmartGeneration() {
      payload: buildPayload({ trainings: newTrainings }),
     }),
    ).unwrap();
+   setValidatedSteps((prev) => [...new Set([...prev, 2])]);
   } catch (e) {
    console.error("Erreur mise à jour formation:", e);
   } finally {
@@ -597,9 +601,11 @@ export default function SmartGeneration() {
    };
    delete experienceToSave.__index;
 
-   const newExperiences = resume.experiences.map((e, i) =>
-    i === idx ? experienceToSave : e,
-   );
+   const baseExp = Array.isArray(resume.experiences) ? resume.experiences : [];
+   const newExperiences =
+    idx >= baseExp.length
+     ? [...baseExp, experienceToSave]
+     : baseExp.map((e, i) => (i === idx ? experienceToSave : e));
 
    await dispatch(
     updateResume({
@@ -608,6 +614,7 @@ export default function SmartGeneration() {
      payload: buildPayload({ experiences: newExperiences }),
     }),
    ).unwrap();
+   setValidatedSteps((prev) => [...new Set([...prev, 3])]);
   } catch (e) {
    console.error("Erreur mise à jour expérience:", e);
   } finally {
@@ -751,6 +758,89 @@ export default function SmartGeneration() {
   navigate(step.path);
  };
 
+ const handleSkipStep = async () => {
+  if (!resume?.id || !user?.token || (step !== 2 && step !== 3)) return;
+  setIsSaving(true);
+  const patch =
+   step === 2 ? { trainings: [] } : { experiences: [] };
+  try {
+   await dispatch(
+    updateResume({
+     token: user.token,
+     id: resume.id,
+     payload: buildPayload(patch),
+    }),
+   ).unwrap();
+   setValidatedSteps((prev) => [...new Set([...prev, step])]);
+   if (step < 3) setStep(step + 1);
+  } catch (e) {
+   console.error("Erreur passage étape:", e);
+  } finally {
+   setIsSaving(false);
+  }
+ };
+
+ const handleAddManually = () => {
+  if (step === 2) {
+   const idx = resume?.trainings?.length ?? 0;
+   setEditingItemIndex({ type: "training", index: idx });
+   setItemEditDraft({
+    degree: "",
+    school: "",
+    startDate: "",
+    endDate: "",
+    description: "",
+    __index: idx,
+   });
+   return;
+  }
+  if (step === 3) {
+   const count = resume?.experiences?.length ?? 0;
+   if (count >= RESUME_MAX_EXPERIENCES) return;
+   setEditingItemIndex({ type: "experience", index: count });
+   setItemEditDraft({
+    title: "",
+    company: "",
+    startDate: "",
+    endDate: "",
+    description: "",
+    __index: count,
+   });
+  }
+ };
+
+ const handleFinishSmartGeneration = async () => {
+  if (resume?.id) {
+   try {
+    sessionStorage.setItem(
+     "jobiboxPdfAwait",
+     JSON.stringify({
+      resumeId: resume.id,
+      cvPdfPath: (resume?.cvPdfPath ?? resume?.cv_pdf_path ?? "").trim(),
+      snapshotUpdatedAt: resume?.updatedAt ?? resume?.updated_at ?? null,
+     }),
+    );
+    sessionStorage.setItem(`jobissim:resumeAdaptAfterAi:${resume.id}`, "1");
+   } catch {
+    /* ignore */
+   }
+  }
+  if (resume?.id && user?.token) {
+   try {
+    await dispatch(
+     updateResume({
+      token: user.token,
+      id: resume.id,
+      payload: { ...buildPayload(), enrichProfile: true },
+     }),
+    ).unwrap();
+   } catch {
+    /* navigation non bloquante */
+   }
+  }
+  navigate("/finalization");
+ };
+
  /* ---------------- RENDER ---------------- */
  return (
   <div className="relative h-screen dark:bg-dark_bg_1 overflow-hidden">
@@ -817,6 +907,32 @@ export default function SmartGeneration() {
        </div>
 
        <p className="text-sm text-gray-400">{t("resume.smartGeneration.speakInstruction")}</p>
+
+       {(step === 2 || step === 3) && !validatedSteps.includes(step) && (
+        <div className="flex flex-col sm:flex-row justify-center gap-3 mt-4">
+         <button
+          type="button"
+          onClick={handleSkipStep}
+          disabled={isSaving || loading}
+          className="px-6 py-3 min-h-[48px] rounded-full border border-white/20 text-gray-200 font-medium hover:bg-white/10 disabled:opacity-50"
+         >
+          {t("resume.smartGeneration.skipStep")}
+         </button>
+         <button
+          type="button"
+          onClick={handleAddManually}
+          disabled={
+           isSaving ||
+           loading ||
+           (step === 3 &&
+            (resume?.experiences?.length ?? 0) >= RESUME_MAX_EXPERIENCES)
+          }
+          className="px-6 py-3 min-h-[48px] rounded-full bg-white/10 text-emerald-200 font-medium hover:bg-white/15 disabled:opacity-50"
+         >
+          {t("resume.smartGeneration.addManually")}
+         </button>
+        </div>
+       )}
 
        {/* Bascule Parler / Écrire */}
        <div className="flex justify-center gap-2">
@@ -950,25 +1066,9 @@ export default function SmartGeneration() {
       {allStepsCompleted && step === 3 && (
        <div className="flex justify-end">
         <Footer
-         onClick={() => {
-          if (resume?.id) {
-           try {
-            sessionStorage.setItem(
-             "jobiboxPdfAwait",
-             JSON.stringify({
-              resumeId: resume.id,
-              cvPdfPath: (resume?.cvPdfPath ?? resume?.cv_pdf_path ?? "").trim(),
-              snapshotUpdatedAt: resume?.updatedAt ?? resume?.updated_at ?? null,
-             }),
-            );
-           } catch {
-            /* ignore */
-           }
-          }
-          navigate("/finalization");
-         }}
+         onClick={handleFinishSmartGeneration}
          disabled={!allStepsCompleted}
-         text="Générer mon CV"
+         text={t("resume.smartGeneration.generateCv")}
         />
        </div>
       )}

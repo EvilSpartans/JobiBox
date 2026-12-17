@@ -9,6 +9,7 @@ import {
   updateJobibox,
 } from "../../store/slices/jobiboxSlice";
 import { AppVersion } from "../../components/core/AppVersion";
+import { useTranslation } from "react-i18next";
 
 const chevronIcon = (
   <svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6 opacity-35 transition group-hover:opacity-60 group-hover:translate-x-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.75}>
@@ -30,11 +31,13 @@ function ModuleIcon({ children, className }) {
 export default function Home() {
   const navigate = useNavigate();
   const dispatch = useDispatch();
+  const { t } = useTranslation();
   const user = useSelector((state) => state.user.user);
   const training = localStorage.getItem("trainingActivated");
   const resume = localStorage.getItem("resumeActivated");
   const offers = localStorage.getItem("offersActivated");
   const careerGuide = localStorage.getItem("careerGuideActivated");
+  const bdpia = localStorage.getItem("bdpiaActivated");
   const existingSelectedGreenFilter = localStorage.getItem(
     "selectedGreenFilter",
   );
@@ -96,6 +99,22 @@ export default function Home() {
           show: careerGuide === "true",
         },
         {
+          path: "/bdpia",
+          title: t("bdpia.homeTitle", { defaultValue: "Bilan de positionnement IA" }),
+          subtitle: t("bdpia.homeSubtitle", {
+            defaultValue:
+              "Découvre tes points forts et les métiers qui te correspondent.",
+          }),
+          accent: "border-l-blue_4",
+          iconWrap: "bg-blue_4/10 text-blue_4 ring-blue_4/25",
+          icon: (
+            <svg className="h-7 w-7" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.25}>
+              <path strokeLinecap="round" strokeLinejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
+            </svg>
+          ),
+          show: bdpia === "true",
+        },
+        {
           path: "/offers",
           title: "Offres d'emploi",
           subtitle: "Parcours les annonces disponibles pour ta borne.",
@@ -109,7 +128,7 @@ export default function Home() {
           show: offers === "true",
         },
       ].filter((m) => m.show),
-    [training, resume, offers, careerGuide],
+    [training, resume, offers, careerGuide, bdpia, t],
   );
 
   useEffect(() => {
@@ -127,6 +146,7 @@ export default function Home() {
         } else if (portalsData.careerGuide !== undefined) {
           localStorage.setItem("careerGuideActivated", String(portalsData.careerGuide));
         }
+        localStorage.setItem("bdpiaActivated", String(portalsData.bdpia === true));
 
         // ---- Version + AnyDesk Sync ----
         const appVersion = await AppVersion();
@@ -163,7 +183,7 @@ export default function Home() {
         // 👉 Une seule requête clean
         await dispatch(updateJobibox(updatePayload));
 
-        if (!portalsData.training && !portalsData.offers) {
+        if (!portalsData.training && !portalsData.offers && !portalsData.bdpia) {
           navigate("/cvVideo");
         } else {
           setLoading(false);

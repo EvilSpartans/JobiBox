@@ -12,6 +12,7 @@ import CoreRoutes from "./routes/CoreRoutes";
 import SimulationRoutes from "./routes/SimulationRoutes";
 import OfferRoutes from "./routes/OfferRoutes";
 import CareerRoutes from "./routes/CareerRoutes";
+import BdpiaRoutes from "./routes/BdpiaRoutes";
 import ResumeRoutes from './routes/ResumeRoutes';
 
 export default function App() {
@@ -32,6 +33,7 @@ export default function App() {
                             {CoreRoutes({ token })}
                             {OfferRoutes({ token })}
                             {CareerRoutes({ token })}
+                            {BdpiaRoutes({ token })}
                         </Routes>
                     </div>
                 )}

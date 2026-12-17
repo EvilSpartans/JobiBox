@@ -1,5 +1,7 @@
 /** @typedef {'all' | 'beginner' | 'confirmed' | 'experienced' | 'skills' | 'no_photo'} CvTemplateCategoryId */
 
+export const ATS_TEMPLATE_KEY = "template-ats";
+
 /** @type {readonly CvTemplateCategoryId[]} */
 export const CV_TEMPLATE_CATEGORY_IDS = [
   "all",
@@ -86,6 +88,15 @@ export function getVisibleCategoryIds(allowedTemplates) {
  * @param {CvTemplateCategoryId} categoryId
  * @returns {T[]}
  */
-export function buildDisplayTemplates(allowedTemplates, categoryId) {
-  return filterTemplatesByCategory(allowedTemplates, categoryId);
+/**
+ * @template {{ key: string }} T
+ * @param {T[]} allowedTemplates
+ * @param {CvTemplateCategoryId} categoryId
+ * @param {T | null | undefined} atsCard
+ * @returns {T[]}
+ */
+export function buildDisplayTemplates(allowedTemplates, categoryId, atsCard = null) {
+  const filtered = filterTemplatesByCategory(allowedTemplates, categoryId);
+  if (!atsCard) return filtered;
+  return [atsCard, ...filtered];
 }

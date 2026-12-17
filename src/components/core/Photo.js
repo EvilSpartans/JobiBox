@@ -13,6 +13,8 @@ import {
   faCheckCircle,
 } from "@fortawesome/free-solid-svg-icons";
 
+import SquareImageCropModal from "../resume/SquareImageCropModal";
+
 const Photo = forwardRef(function Photo(
   { onPhotoTaken, user, mode = "video" },
   ref
@@ -23,6 +25,7 @@ const Photo = forwardRef(function Photo(
   const [photoConfirmed, setPhotoConfirmed] = useState(false);
   const [showModal, setShowModal] = useState(false);
   const [photo, setPhoto] = useState(null);
+  const [showCrop, setShowCrop] = useState(false);
   const [countdown, setCountdown] = useState(null);
   const [cameraLoading, setCameraLoading] = useState(false);
 
@@ -30,7 +33,6 @@ const Photo = forwardRef(function Photo(
   const canvasRef = useRef(null);
   const isKeyPressed = useRef(false);
 
-  /* ================= KEYBOARD ================= */
   useEffect(() => {
     window.addEventListener("keydown", handleKeyPress);
     window.addEventListener("keyup", handleKeyRelease);
@@ -54,12 +56,9 @@ const Photo = forwardRef(function Photo(
     isKeyPressed.current = false;
   };
 
-  /* ================= CAMERA ================= */
   const initializeCamera = async () => {
     try {
       setCameraLoading(true);
-
-      // stop ancienne caméra si existante
       stopCamera();
 
       const stream = await navigator.mediaDevices.getUserMedia({
@@ -78,12 +77,10 @@ const Photo = forwardRef(function Photo(
 
       videoRef.current.srcObject = stream;
 
-      // ✅ méthode fiable
       videoRef.current.onloadeddata = () => {
         setCameraLoading(false);
       };
 
-      // 🔐 fallback de sécurité (au cas où)
       setTimeout(() => {
         setCameraLoading(false);
       }, 2000);
@@ -99,7 +96,6 @@ const Photo = forwardRef(function Photo(
     }
   };
 
-  /* ================= PHOTO ================= */
   const takePhoto = () => {
     const canvas = canvasRef.current;
     const ctx = canvas.getContext("2d");
@@ -115,7 +111,7 @@ const Photo = forwardRef(function Photo(
     setPhoto(dataUrl);
     stopCamera();
 
-    if (onPhotoTaken) {
+    if (onPhotoTaken && !isResume) {
       fetch(dataUrl)
         .then((r) => r.blob())
         .then((blob) => {
@@ -138,7 +134,6 @@ const Photo = forwardRef(function Photo(
     }, 1000);
   };
 
-  /* ================= AVATAR ================= */
   const uploadAvatar = async (file) => {
     if (!file || !user?.token || !user?.id) return;
 
@@ -153,6 +148,12 @@ const Photo = forwardRef(function Photo(
   };
 
   const confirmSubmit = () => {
+    if (isResume) {
+      setShowModal(false);
+      setShowCrop(true);
+      return;
+    }
+
     setPhotoConfirmed(true);
     setShowModal(false);
 
@@ -161,6 +162,22 @@ const Photo = forwardRef(function Photo(
         .then((r) => r.blob())
         .then((blob) => uploadAvatar(new File([blob], "avatar.png")));
     }
+  };
+
+  const handleCropConfirm = (file) => {
+    setShowCrop(false);
+    setPhotoConfirmed(true);
+    setPhoto(null);
+    if (onPhotoTaken) {
+      onPhotoTaken(file);
+    }
+  };
+
+  const handleCropCancel = () => {
+    setShowCrop(false);
+    setShowModal(true);
+    initializeCamera();
+    setPhoto(null);
   };
 
   const cancelSubmit = () => {
@@ -182,10 +199,8 @@ const Photo = forwardRef(function Photo(
     },
   }));
 
-  /* ================= RENDER ================= */
   return (
     <div className="space-y-4">
-      {/* ===== BUTTON ===== */}
       <button
         type="button"
         onClick={() => {
@@ -194,7 +209,7 @@ const Photo = forwardRef(function Photo(
         }}
         className={`
           w-full flex items-center justify-center gap-3
-          px-6 py-4 rounded-2xl
+          px-6 py-4 min-h-[48px] rounded-2xl
           font-semibold
           ${
             isResume ? "bg-emerald-600 text-white" : "bg-gray-300 text-gray-700"
@@ -208,14 +223,12 @@ const Photo = forwardRef(function Photo(
         )}
       </button>
 
-      {/* ===== DESCRIPTION ===== */}
       <p className="text-center text-sm text-gray-400">
         {isResume
           ? t("resume.photo.descriptionResumePhoto")
           : t("resume.photo.descriptionVideoPhoto")}
       </p>
 
-      {/* ===== MODAL ===== */}
       {showModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center">
           <div className="absolute inset-0 bg-black/80" onClick={closeModal} />
@@ -227,9 +240,9 @@ const Photo = forwardRef(function Photo(
             <p className="text-center font-semibold mb-4">
               {photo
                 ? isResume
-                  ? "Utiliser cette photo pour votre CV ?"
-                  : "Utiliser cette photo comme miniature ?"
-                : "Regarde la caméra et souris 🙂"}
+                  ? t("resume.photo.confirmResumePhoto")
+                  : t("resume.photo.confirmVideoPhoto")
+                : t("resume.photo.lookAtCamera")}
             </p>
 
             {photo ? (
@@ -249,16 +262,17 @@ const Photo = forwardRef(function Photo(
                     <div className="absolute inset-0 flex flex-col items-center justify-center bg-black/60 rounded-xl">
                       <div className="animate-spin rounded-full h-12 w-12 border-4 border-emerald-600 border-t-transparent" />
                       <p className="mt-4 text-white text-sm">
-                        Initialisation de la caméra…
+                        {t("resume.photo.cameraLoading")}
                       </p>
                     </div>
                   )}
                 </div>
                 <button
+                  type="button"
                   onClick={startCountdown}
-                  className="mt-4 w-full py-2 rounded-xl bg-emerald-600 text-white"
+                  className="mt-4 w-full py-3 min-h-[48px] rounded-xl bg-emerald-600 text-white"
                 >
-                  Prendre la photo
+                  {t("resume.photo.takePhoto")}
                 </button>
                 {countdown !== null && (
                   <div className="absolute inset-0 flex items-center justify-center text-white text-7xl bg-black/70">
@@ -271,21 +285,31 @@ const Photo = forwardRef(function Photo(
             {photo && (
               <div className="mt-4 flex justify-center gap-4">
                 <button
+                  type="button"
                   onClick={confirmSubmit}
-                  className="px-6 py-2 bg-emerald-600 text-white rounded-full"
+                  className="px-6 py-3 min-h-[48px] bg-emerald-600 text-white rounded-full"
                 >
-                  Oui
+                  {t("resume.photo.yes")}
                 </button>
                 <button
+                  type="button"
                   onClick={cancelSubmit}
-                  className="px-6 py-2 bg-gray-300 rounded-full"
+                  className="px-6 py-3 min-h-[48px] bg-gray-300 rounded-full"
                 >
-                  Non
+                  {t("resume.photo.no")}
                 </button>
               </div>
             )}
           </div>
         </div>
+      )}
+
+      {showCrop && photo && (
+        <SquareImageCropModal
+          imageSrc={photo}
+          onCancel={handleCropCancel}
+          onConfirm={handleCropConfirm}
+        />
       )}
 
       <canvas ref={canvasRef} className="hidden" />

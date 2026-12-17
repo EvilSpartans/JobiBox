@@ -26,6 +26,20 @@ import FormSeparator from "../../components/resume/FormSeparator";
 import GlowBackground from "../../components/resume/GlowBackground";
 import { supportedLangs } from "../../i18n";
 import ResumeAnalyzeAI from "../../components/resume/ResumeAnalyzeAI";
+import FontScaleAdaptModal from "../../components/resume/FontScaleAdaptModal";
+import {
+ analyzePreviewFit,
+ fetchResumePreviewHtml,
+} from "../../utils/resumePreviewFit";
+import {
+ fontScaleTickLabel,
+ nextLargerScale,
+ nextSmallerScale,
+} from "../../utils/resumeFontScale";
+
+function isUseUserAvatarFallbackEnabled(v) {
+ return !(v === false || v === "false" || v === "0" || v === 0);
+}
 
 const TRANSLATE_LANGS = supportedLangs.filter((l) => l !== "fr");
 
@@ -75,6 +89,13 @@ export default function Finalization() {
  const photoRef = useRef(null);
  const previewIframeRef = useRef(null);
  const [videoSelectOpen, setVideoSelectOpen] = useState(false);
+ const [pendingAvatarFile, setPendingAvatarFile] = useState(null);
+ const [useUserAvatarFallback, setUseUserAvatarFallback] = useState(true);
+ const [removeCvAvatar, setRemoveCvAvatar] = useState(false);
+ const [fontAdaptOpen, setFontAdaptOpen] = useState(false);
+ const [fontAdaptKind, setFontAdaptKind] = useState(null);
+ const [fontAdaptSuggested, setFontAdaptSuggested] = useState(null);
+ const fontAdaptCheckedRef = useRef(false);
 
  /* ================= FETCH ================= */
  useEffect(() => {
@@ -124,7 +145,43 @@ export default function Finalization() {
  useEffect(() => {
   if (!resume) return;
   setSelectedVideoId(resume.qrcodePostId || null);
+  setUseUserAvatarFallback(
+   isUseUserAvatarFallbackEnabled(resume.personalInfo?.useUserAvatarFallback),
+  );
  }, [resume]);
+
+ useEffect(() => {
+  if (!resume?.id || !user?.token || fontAdaptCheckedRef.current) return;
+  const flagKey = `jobissim:resumeAdaptAfterAi:${resume.id}`;
+  let shouldOffer = false;
+  try {
+   shouldOffer = sessionStorage.getItem(flagKey) === "1";
+   if (shouldOffer) sessionStorage.removeItem(flagKey);
+  } catch {
+   return;
+  }
+  if (!shouldOffer) return;
+  fontAdaptCheckedRef.current = true;
+
+  (async () => {
+   try {
+    const html = await fetchResumePreviewHtml(user.token, resume.id);
+    const fit = await analyzePreviewFit(html);
+    if (fit === "ok") return;
+    const currentScale = resume.fontScale ?? 1.0;
+    const suggestedValue =
+     fit === "overflow"
+      ? nextSmallerScale(currentScale)
+      : nextLargerScale(currentScale);
+    if (suggestedValue == null) return;
+    setFontAdaptKind(fit);
+    setFontAdaptSuggested(suggestedValue);
+    setFontAdaptOpen(true);
+   } catch {
+    /* ignore */
+   }
+  })();
+ }, [resume?.id, resume?.fontScale, user?.token]);
 
  /* ================= TOAST ================= */
  useEffect(() => {
@@ -323,9 +380,17 @@ useEffect(() => {
   const previousPath = (r.cvPdfPath ?? r.cv_pdf_path ?? "").trim();
   const snapshotUpdatedAt = r.updatedAt ?? r.updated_at ?? null;
   const payload = {
-   ...r,
    qrcodePostId: selectedVideoId,
+   personalInfo: {
+    ...(r.personalInfo || {}),
+    useUserAvatarFallback: useUserAvatarFallback ? "1" : "0",
+   },
   };
+  if (pendingAvatarFile instanceof File) {
+   payload.avatar = pendingAvatarFile;
+  } else if (removeCvAvatar) {
+   payload.removeAvatar = true;
+  }
 
   setPdfReady(false);
   try {
@@ -337,6 +402,45 @@ useEffect(() => {
    setIsPolling(false);
   }
   setShowMediasModal(false);
+  setPendingAvatarFile(null);
+  setRemoveCvAvatar(false);
+ };
+
+ const handlePhotoTaken = (file) => {
+  setPendingAvatarFile(file);
+  setUseUserAvatarFallback(false);
+  setRemoveCvAvatar(false);
+ };
+
+ const handleRemoveCvPhoto = () => {
+  setPendingAvatarFile(null);
+  setRemoveCvAvatar(true);
+  setUseUserAvatarFallback(true);
+ };
+
+ const applyFontAdapt = async () => {
+  if (fontAdaptSuggested == null || !resume?.id || !user?.token) {
+   setFontAdaptOpen(false);
+   return;
+  }
+  const r = store.getState().resume.resume;
+  const previousPath = (r?.cvPdfPath ?? r?.cv_pdf_path ?? "").trim();
+  const snapshotUpdatedAt = r?.updatedAt ?? r?.updated_at ?? null;
+  setFontAdaptOpen(false);
+  setPdfReady(false);
+  try {
+   await dispatch(
+    updateResume({
+     token: user.token,
+     id: resume.id,
+     payload: { fontScale: fontAdaptSuggested },
+    }),
+   ).unwrap();
+   await dispatch(getResume({ token: user.token, id: resume.id }));
+   pollUntilPdfChanges(previousPath, snapshotUpdatedAt);
+  } catch {
+   setPdfReady(true);
+  }
  };
 
  /* ================= NAVIGATION ================= */
@@ -561,7 +665,38 @@ useEffect(() => {
    >
     {/* PHOTO DE PROFIL */}
     <Section title={t("resume.finalization.profilePhoto")}>
-     <Photo ref={photoRef} user={user} mode="resume" />
+     <label className="flex items-center gap-3 cursor-pointer min-h-[48px]">
+      <input
+       type="checkbox"
+       checked={useUserAvatarFallback}
+       onChange={(e) => {
+        setUseUserAvatarFallback(e.target.checked);
+        if (e.target.checked) {
+         setPendingAvatarFile(null);
+         setRemoveCvAvatar(false);
+        }
+       }}
+       className="w-5 h-5 rounded text-emerald-500"
+      />
+      <span className="text-gray-300 text-sm">{t("resume.photo.useProfilePhoto")}</span>
+     </label>
+     {!useUserAvatarFallback && (
+      <>
+       <Photo
+        ref={photoRef}
+        user={user}
+        mode="resume"
+        onPhotoTaken={handlePhotoTaken}
+       />
+       <button
+        type="button"
+        onClick={handleRemoveCvPhoto}
+        className="mt-2 w-full py-3 min-h-[48px] rounded-xl border border-white/15 text-gray-300 text-sm hover:bg-white/5"
+       >
+        {t("resume.photo.removePhoto")}
+       </button>
+      </>
+     )}
     </Section>
 
     <FormSeparator compact />
@@ -710,6 +845,16 @@ useEffect(() => {
      )}
     </div>
    )}
+
+   <FontScaleAdaptModal
+    isOpen={fontAdaptOpen}
+    kind={fontAdaptKind}
+    suggestedLabel={
+     fontAdaptSuggested != null ? fontScaleTickLabel(fontAdaptSuggested) : ""
+    }
+    onApply={applyFontAdapt}
+    onKeep={() => setFontAdaptOpen(false)}
+   />
 
    <ConfirmModal
     isOpen={showExitModal}

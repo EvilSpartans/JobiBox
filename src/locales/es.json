@@ -40,7 +40,8 @@
    "templateFilter_confirmed": "CV carrera confirmada",
    "templateFilter_experienced": "CV carrera experimentada",
    "templateFilter_skills": "CV orientado a competencias y cualidades",
-   "templateFilter_no_photo": "Sin foto"
+   "templateFilter_no_photo": "Sin foto",
+   "templateAts": "ATS — legible por software de reclutamiento"
   },
   "personalInfo": {
    "lastName": "Apellido *",
@@ -53,19 +54,27 @@
    "contractType": "Tipo de contrato buscado",
    "alternanceDuration": "Duración de la alternancia",
    "alternanceStartDate": "Fecha de inicio",
-   "licenses": "Permiso de conducir"
+   "licenses": "Permiso de conducir",
+   "agePlaceholder": "21 o DD/MM/AAAA",
+   "ageFormatError": "Indique una edad entre 14 y 120 años o una fecha de nacimiento DD/MM/AAAA."
   },
   "skills": {
    "languagesTitle": "Idiomas hablados",
    "languagesHint": "Elige un idioma y su nivel (máximo 5).",
    "chooseLanguage": "Elegir un idioma",
    "level": "Nivel",
-   "languageLevels": ["Principiante", "Intermedio", "Avanzado", "Bilingüe", "Nativo"],
+   "languageLevels": [
+    "Principiante",
+    "Intermedio",
+    "Avanzado",
+    "Bilingüe",
+    "Nativo"
+   ],
    "noLanguage": "Ningún idioma seleccionado aún",
    "hardSkills": "Competencias técnicas",
    "softSkills": "Competencias personales",
-   "hardSkillsHint": "Dominio + hasta 6 competencias técnicas.",
-   "softSkillsHint": "Selecciona hasta 6 cualidades personales.",
+   "hardSkillsHint": "Ámbito + hasta 10 competencias técnicas.",
+   "softSkillsHint": "Selecciona hasta 10 cualidades personales.",
    "chooseDomain": "Elegir un ámbito de actividad",
    "customSkill": "Competencia personalizada",
    "selectDomain": "Selecciona un dominio para ver las competencias",
@@ -127,7 +136,9 @@
    "audioMicError": "No se puede acceder al micrófono. Comprueba los permisos e inténtalo de nuevo.",
    "audioGenericError": "Se ha producido un error. Inténtalo de nuevo.",
    "cancel": "Cancelar",
-   "replace": "Reemplazar"
+   "replace": "Reemplazar",
+   "skipStep": "Omitir este paso",
+   "addManually": "Añadir manualmente"
   },
   "finalization": {
    "congrats": "¡Felicitaciones!",
@@ -193,16 +204,29 @@
    "createResumePhoto": "Crear mi foto de CV",
    "createVideoPhoto": "Crear mi foto de CV vídeo",
    "descriptionResumePhoto": "Esta foto se utilizará en tu CV en papel.",
-   "descriptionVideoPhoto": "Esta imagen se mostrará como miniatura de tu vídeo."
+   "descriptionVideoPhoto": "Esta imagen se mostrará como miniatura de tu vídeo.",
+   "useProfilePhoto": "Usar la foto de mi perfil",
+   "removePhoto": "Quitar la foto del CV",
+   "cropTitle": "Recortar foto (cuadrado)",
+   "cropRetry": "Repetir",
+   "cropValidate": "Validar",
+   "cropZoom": "Zoom",
+   "confirmResumePhoto": "¿Usar esta foto en su CV?",
+   "confirmVideoPhoto": "¿Usar esta foto como miniatura?",
+   "lookAtCamera": "Mire a la cámara y sonría 🙂",
+   "cameraLoading": "Iniciando cámara…",
+   "takePhoto": "Tomar foto",
+   "yes": "Sí",
+   "no": "No"
   },
   "interests": {
    "title": "Centro de intereses",
-   "hint": "Añade tus aficiones y pasiones (máx. 5).",
+   "hint": "Añade tus aficiones y pasiones.",
    "placeholder": "Ej.: Lectura, senderismo, música...",
    "noInterests": "Ningún interés añadido",
    "noNetworks": "Ninguna red social añadida",
    "socialMedia": "Redes sociales",
-   "socialMediaHint": "Plataforma y URL (máx. 5).",
+   "socialMediaHint": "Plataforma y URL.",
    "platform": "Plataforma (ej. LinkedIn)",
    "url": "URL",
    "validate": "Validar",
@@ -210,6 +234,14 @@
    "licenses": "Permiso de conducir",
    "other": "Otro (texto libre)",
    "otherPlaceholder": "Información complementaria..."
+  },
+  "adapt": {
+   "overflowTitle": "El contenido supera una página",
+   "overflowSubtitle": "El tamaño actual desborda ligeramente una página. Puede reducir el tamaño del texto o mantener el diseño actual.",
+   "underfillTitle": "Mucho espacio libre",
+   "underfillSubtitle": "Su CV deja mucho espacio vacío. Puede aumentar ligeramente el tamaño del texto.",
+   "applySize": "Aplicar tamaño {{label}}",
+   "keep": "Mantener"
   }
  },
  "common": {
@@ -233,5 +265,88 @@
   "zh": "Chino",
   "hi": "Hindi",
   "ko": "Coreano"
+ },
+ "bdpia": {
+  "homeTitle": "Evaluación de posicionamiento IA",
+  "homeSubtitle": "Descubre tus puntos fuertes y los empleos que encajan contigo.",
+  "landing": {
+   "title": "Evaluación de posicionamiento",
+   "subtitle": "Elige tu acompañante para iniciar el recorrido.",
+   "intro": "Un cuestionario interactivo para conocerte mejor y explorar trayectorias profesionales adaptadas a tu perfil.",
+   "mascotMarcus": "Marcus",
+   "mascotMarcusDesc": "Recorrido estructurado, ideal para una primera exploración.",
+   "mascotLouis": "Louis",
+   "mascotLouisDesc": "Recorrido profundo con preguntas personalizadas.",
+   "continue": "Continuar"
+  },
+  "mode": {
+   "title": "Elige tu nivel",
+   "intro": "Has elegido {{mascot}}. Selecciona el modo que te convenga.",
+   "standardTitle": "Estándar",
+   "standardDuration": "~18 min",
+   "standardDesc": "3 categorías para una visión clara de tu perfil.",
+   "standardDetail": "Informe completo en tu espacio Jobissim.",
+   "advancedTitle": "Avanzado",
+   "advancedDuration": "~25 min",
+   "advancedDesc": "4 categorías con aptitudes y análisis en profundidad.",
+   "advancedDetail": "Informe detallado y recomendaciones profesionales.",
+   "recommended": "Recomendado",
+   "back": "Volver",
+   "start": "Iniciar evaluación",
+   "starting": "Preparando…"
+  },
+  "progress": {
+   "step": "Paso {{current}} / {{total}}",
+   "question": "Pregunta {{current}} / {{total}}"
+  },
+  "question": {
+   "continue": "Continuar",
+   "validate": "Validar",
+   "next": "Siguiente",
+   "finish": "Terminar",
+   "yes": "Sí",
+   "no": "No",
+   "categoryLabel": "Categoría {{n}}",
+   "estimatedDuration": "Duración estimada: {{duration}}",
+   "selectRange": "Elige entre {{min}} y {{max}} elementos",
+   "swipeProgress": "Afirmación {{current}} / {{total}}",
+   "duelProgress": "Duelo {{current}} / {{total}}",
+   "duelHint": "Elige la opción que más te represente.",
+   "prevDuel": "Duelo anterior",
+   "scenarioProgress": "Situación {{current}} / {{total}}",
+   "prevScenario": "Situación anterior",
+   "prevQuestion": "Pregunta anterior",
+   "prevExercise": "Ejercicio anterior",
+   "aptMatrixHint": "Encuentra el valor que falta en la cuadrícula.",
+   "aptSeriesHint": "¿Qué número completa la serie?",
+   "aptVerbalHint": "Elige la respuesta correcta.",
+   "louisJobHint": "Indica el empleo o ámbito que buscas.",
+   "louisJobLabel": "Empleo objetivo",
+   "louisJobPlaceholder": "Ej.: electricista, comercio, cuidados…",
+   "generatingTitle": "Preparando la siguiente parte…",
+   "generatingHint": "Puede tardar un momento. Espera, por favor.",
+   "louisJobRequired": "Enter the job you want to test compatibility with.",
+   "sliderRather": "Rather: {{label}}",
+   "sliderBetween": "In between"
+  },
+  "final": {
+   "title": "Evaluación guardada",
+   "message": "Tu evaluación está guardada en tu espacio Jobissim.",
+   "hint": "Inicia sesión en Jobissim para consultarla y compartirla con tu asesor.",
+   "home": "Volver al inicio",
+   "error": "No se pudo finalizar la evaluación. Inténtalo de nuevo.",
+   "retry": "Reintentar"
+  },
+  "error": {
+   "accessDenied": "Esta cuenta no está vinculada al organismo de este quiosco. Crea una cuenta en el quiosco o pide ayuda.",
+   "backHome": "Volver al inicio"
+  },
+  "mascot": {
+   "speaking": "Speaking…",
+   "muted": "Sound off",
+   "guide": "Guide",
+   "unmuteTitle": "Turn voice on",
+   "muteTitle": "Mute voice"
+  }
  }
 }

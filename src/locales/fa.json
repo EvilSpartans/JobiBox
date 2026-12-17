@@ -40,7 +40,8 @@
    "templateFilter_confirmed": "رزومه مسیر شغلی تأییدشده",
    "templateFilter_experienced": "رزومه مسیر شغلی باتجربه",
    "templateFilter_skills": "رزومه متمرکز بر مهارت‌ها و ویژگی‌ها",
-   "templateFilter_no_photo": "بدون عکس"
+   "templateFilter_no_photo": "بدون عکس",
+   "templateAts": "ATS — قابل خواندن توسط نرم‌افزارهای استخدام"
   },
   "personalInfo": {
    "lastName": "الاسم العائلي *",
@@ -53,19 +54,27 @@
    "contractType": "نوع العقد المطلوب",
    "alternanceDuration": "مدة التناوب",
    "alternanceStartDate": "تاريخ البدء",
-   "licenses": "رخصة القيادة"
+   "licenses": "رخصة القيادة",
+   "agePlaceholder": "21 یا روز/ماه/سال",
+   "ageFormatError": "سن بین ۱۴ تا ۱۲۰ یا تاریخ تولد با فرمت روز/ماه/سال وارد کنید."
   },
   "skills": {
    "languagesTitle": "اللغات المنطوقة",
    "languagesHint": "انتخاب لغة ثم مستواها (5 كحد أقصى).",
    "chooseLanguage": "انتخاب لغة",
    "level": "المستوى",
-   "languageLevels": ["مبتدی", "متوسط", "پیشرفته", "دوزبانه", "زبان مادری"],
+   "languageLevels": [
+    "مبتدی",
+    "متوسط",
+    "پیشرفته",
+    "دوزبانه",
+    "زبان مادری"
+   ],
    "noLanguage": "لم يتم اختيار أي لغة بعد",
    "hardSkills": "المهارات التقنية",
    "softSkills": "المهارات الشخصية",
-   "hardSkillsHint": "المجال + حتى 6 مهارات تقنية.",
-   "softSkillsHint": "انتخاب حتى 6 صفات شخصية.",
+   "hardSkillsHint": "حوزه + تا ۱۰ مهارت فنی.",
+   "softSkillsHint": "تا ۱۰ مهارت نرم انتخاب کنید.",
    "chooseDomain": "انتخاب مجال النشاط",
    "customSkill": "مهارة مخصصة",
    "selectDomain": "حدد مجالاً لرؤية المهارات",
@@ -127,7 +136,9 @@
    "audioMicError": "دسترسی به میکروفون ممکن نیست. مجوزها را بررسی کرده و دوباره تلاش کنید.",
    "audioGenericError": "خطایی رخ داد. لطفاً دوباره تلاش کنید.",
    "cancel": "لغو",
-   "replace": "استبدال"
+   "replace": "استبدال",
+   "skipStep": "رد شدن از این مرحله",
+   "addManually": "افزودن دستی"
   },
   "finalization": {
    "congrats": "تهانينا!",
@@ -193,16 +204,29 @@
    "createResumePhoto": "إنشاء صورة رزومه",
    "createVideoPhoto": "إنشاء صورة رزومه بالفيديو",
    "descriptionResumePhoto": "سيتم استخدام هذه الصورة في رزومه شما الورقية.",
-   "descriptionVideoPhoto": "سيتم عرض هذه الصورة كصورة مصغرة لفيديو رزومه شما."
+   "descriptionVideoPhoto": "سيتم عرض هذه الصورة كصورة مصغرة لفيديو رزومه شما.",
+   "useProfilePhoto": "استفاده از عکس پروفایل من",
+   "removePhoto": "حذف عکس از رزومه",
+   "cropTitle": "برش عکس (مربع)",
+   "cropRetry": "دوباره",
+   "cropValidate": "تأیید",
+   "cropZoom": "بزرگ‌نمایی",
+   "confirmResumePhoto": "این عکس برای رزومه؟",
+   "confirmVideoPhoto": "این عکس به‌عنوان بندانگشتی؟",
+   "lookAtCamera": "به دوربین نگاه کنید و لبخند بزنید 🙂",
+   "cameraLoading": "راه‌اندازی دوربین…",
+   "takePhoto": "گرفتن عکس",
+   "yes": "بله",
+   "no": "خیر"
   },
   "interests": {
    "title": "الاهتمامات",
-   "hint": "أضف هواياتك وشغفك (5 كحد أقصى).",
+   "hint": "علایق و سرگرمی‌ها را اضافه کنید.",
    "placeholder": "مثال: قراءة، مشي، موسيقى...",
    "noInterests": "لم تتم افزودن اهتمامات",
    "noNetworks": "لم تتم افزودن شبكات اجتماعية",
    "socialMedia": "وسائل التواصل الاجتماعي",
-   "socialMediaHint": "المنصة والرابط (5 كحد أقصى).",
+   "socialMediaHint": "پلتفرم و نشانی.",
    "platform": "المنصة (مثال: لينكد إن)",
    "url": "الرابط",
    "validate": "تأیید",
@@ -210,6 +234,14 @@
    "licenses": "رخصة القيادة",
    "other": "دیگر (متن آزاد)",
    "otherPlaceholder": "معلومات إضافية..."
+  },
+  "adapt": {
+   "overflowTitle": "محتوا از یک صفحه بیشتر است",
+   "overflowSubtitle": "اندازه فعلی متن کمی از یک صفحه فراتر می‌رود. می‌توانید اندازه را کم کنید یا همان را نگه دارید.",
+   "underfillTitle": "فضای خالی زیاد",
+   "underfillSubtitle": "رزومه فضای خالی زیادی دارد. می‌توانید اندازه متن را کمی بزرگ‌تر کنید.",
+   "applySize": "اعمال اندازه {{label}}",
+   "keep": "نگه‌داشتن"
   }
  },
  "common": {
@@ -233,5 +265,88 @@
   "zh": "چینی",
   "hi": "هندی",
   "ko": "کره‌ای"
+ },
+ "bdpia": {
+  "homeTitle": "ارزیابی موقعیت‌یابی هوش مصنوعی",
+  "homeSubtitle": "نقاط قوت و شغل‌های مناسب خود را کشف کنید.",
+  "landing": {
+   "title": "ارزیابی موقعیت‌یابی",
+   "subtitle": "راهنمای خود را برای شروع انتخاب کنید.",
+   "intro": "پرسشنامه تعاملی برای شناخت بهتر خود و کشف مسیرهای شغلی متناسب با پروفایل شما.",
+   "mascotMarcus": "مارکوس",
+   "mascotMarcusDesc": "مسیر ساختاریافته، مناسب برای شروع.",
+   "mascotLouis": "لوئی",
+   "mascotLouisDesc": "مسیر عمیق با سؤالات شخصی‌سازی‌شده.",
+   "continue": "ادامه"
+  },
+  "mode": {
+   "title": "سطح را انتخاب کنید",
+   "intro": "{{mascot}} را انتخاب کردید. حالت مناسب را برگزینید.",
+   "standardTitle": "استاندارد",
+   "standardDuration": "~۱۸ دقیقه",
+   "standardDesc": "۳ بخش برای تصویر روشن از پروفایل.",
+   "standardDetail": "گزارش کامل در حساب Jobissim شما.",
+   "advancedTitle": "پیشرفته",
+   "advancedDuration": "~۲۵ دقیقه",
+   "advancedDesc": "۴ بخش شامل توانایی‌ها و تحلیل عمیق.",
+   "advancedDetail": "ارزیابی دقیق و پیشنهاد شغلی.",
+   "recommended": "توصیه‌شده",
+   "back": "بازگشت",
+   "start": "شروع ارزیابی",
+   "starting": "در حال آماده‌سازی…"
+  },
+  "progress": {
+   "step": "گام {{current}} / {{total}}",
+   "question": "سؤال {{current}} / {{total}}"
+  },
+  "question": {
+   "continue": "ادامه",
+   "validate": "تأیید",
+   "next": "بعدی",
+   "finish": "پایان",
+   "yes": "بله",
+   "no": "خیر",
+   "categoryLabel": "دسته {{n}}",
+   "estimatedDuration": "زمان تقریبی: {{duration}}",
+   "selectRange": "بین {{min}} تا {{max}} مورد انتخاب کنید",
+   "swipeProgress": "جمله {{current}} / {{total}}",
+   "duelProgress": "دوئل {{current}} / {{total}}",
+   "duelHint": "گزینه‌ای را که بیشتر به شما می‌خورد انتخاب کنید.",
+   "prevDuel": "دوئل قبلی",
+   "scenarioProgress": "موقعیت {{current}} / {{total}}",
+   "prevScenario": "موقعیت قبلی",
+   "prevQuestion": "سؤال قبلی",
+   "prevExercise": "تمرین قبلی",
+   "aptMatrixHint": "مقدار گم‌شده در جدول را بیابید.",
+   "aptSeriesHint": "کدام عدد سری را کامل می‌کند؟",
+   "aptVerbalHint": "پاسخ درست را انتخاب کنید.",
+   "louisJobHint": "شغل یا حوزه هدف را وارد کنید.",
+   "louisJobLabel": "شغل هدف",
+   "louisJobPlaceholder": "مثال: برق‌کار، فروش، مراقبت…",
+   "generatingTitle": "در حال آماده‌سازی بخش بعد…",
+   "generatingHint": "لطفاً چند لحظه صبر کنید.",
+   "louisJobRequired": "شغلی را که می‌خواهی سازگاری‌ات با آن آزمایش شود مشخص کن.",
+   "sliderRather": "بیشتر: {{label}}",
+   "sliderBetween": "بین دو گزینه"
+  },
+  "final": {
+   "title": "ارزیابی ذخیره شد",
+   "message": "ارزیابی شما در حساب Jobissim ذخیره شد.",
+   "hint": "برای مشاهده و اشتراک با مشاور، در Jobissim وارد شوید.",
+   "home": "بازگشت به خانه",
+   "error": "اتمام ارزیابی ممکن نشد. دوباره تلاش کنید.",
+   "retry": "تلاش مجدد"
+  },
+  "error": {
+   "accessDenied": "این حساب به سازمان این کیوسک وصل نیست. حساب جدید روی کیوسک بسازید یا کمک بگیرید.",
+   "backHome": "بازگشت به خانه"
+  },
+  "mascot": {
+   "speaking": "در حال صحبت…",
+   "muted": "صدا قطع است",
+   "guide": "راهنما",
+   "unmuteTitle": "روشن کردن صدا",
+   "muteTitle": "قطع صدا"
+  }
  }
 }
