@@ -18,6 +18,7 @@ const FEMALE_VOICE_KEYWORDS = [
 
 let muted = false;
 let speaking = false;
+let snapshot = { muted, speaking };
 let voices = [];
 let louisVoiceUri = null;
 let marcusVoiceUri = null;
@@ -39,6 +40,7 @@ function emit() {
 function setSpeaking(value) {
   if (speaking === value) return;
   speaking = value;
+  snapshot = { muted, speaking };
   emit();
 }
 
@@ -48,7 +50,7 @@ export function subscribeBdpiaSpeech(listener) {
 }
 
 export function getBdpiaSpeechSnapshot() {
-  return { muted, speaking };
+  return snapshot;
 }
 
 export function isBdpiaSpeechMuted() {
@@ -205,6 +207,7 @@ export function stopBdpiaMascotPlayback() {
 export function toggleBdpiaSpeechMute() {
   muted = !muted;
   if (muted) stopBdpiaMascotPlayback();
+  snapshot = { muted, speaking };
   emit();
   return muted;
 }
