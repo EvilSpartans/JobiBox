@@ -181,6 +181,9 @@ export function cancelBdpiaSpeech() {
 
 function stopAudioOnly() {
   if (audioEl) {
+    audioEl.onplay = null;
+    audioEl.onended = null;
+    audioEl.onerror = null;
     try {
       audioEl.pause();
       audioEl.currentTime = 0;
@@ -319,14 +322,11 @@ export function getBdpiaMascotPrompt(session, screen, t) {
     };
   }
 
-  const audioUrl = session?.screenAudioUrl ?? null;
-  const text =
-    screen.question ||
-    screen.title ||
-    session?.screenConsigne ||
-    "";
+  const audioUrl =
+    session?.screenAudioUrl ??
+    (typeof screen?.audioUrl === "string" ? screen.audioUrl : null);
 
-  return { text, audioUrl };
+  return { text: "", audioUrl };
 }
 
 /** Joue l’audio API ou la synthèse ; arrêt via stopBdpiaMascotPlayback(). */
@@ -336,14 +336,27 @@ export function playBdpiaMascotPrompt({ text, audioUrl, mascot }) {
 
   const trimmed = typeof audioUrl === "string" ? audioUrl.trim() : "";
   if (trimmed) {
-    audioEl = new Audio(trimmed);
-    audioEl.onplay = () => setSpeaking(true);
-    audioEl.onended = () => {
+    const currentAudio = new Audio(trimmed);
+    audioEl = currentAudio;
+    currentAudio.onplay = () => {
+      if (audioEl !== currentAudio || muted) return;
+      setSpeaking(true);
+    };
+    currentAudio.onended = () => {
+      if (audioEl !== currentAudio || muted) return;
       stopAudioOnly();
       setSpeaking(false);
     };
-    audioEl.onerror = () => fallbackToTts(text, mascot);
-    void audioEl.play().catch(() => fallbackToTts(text, mascot));
+    currentAudio.onerror = () => {
+      if (audioEl !== currentAudio || muted) return;
+      if (text?.trim()) fallbackToTts(text, mascot);
+      else setSpeaking(false);
+    };
+    void currentAudio.play().catch(() => {
+      if (audioEl !== currentAudio || muted) return;
+      if (text?.trim()) fallbackToTts(text, mascot);
+      else setSpeaking(false);
+    });
     activeStop = () => {
       stopAudioOnly();
       cancelBdpiaSpeech();

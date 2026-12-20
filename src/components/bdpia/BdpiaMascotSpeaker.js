@@ -21,18 +21,14 @@ export default function BdpiaMascotSpeaker({ mascot, session, screen, triggerKey
     getBdpiaSpeechSnapshot,
   );
 
+  const { text, audioUrl } = getBdpiaMascotPrompt(session, screen, t);
+  const screenIdentity = screen?.key ?? triggerKey;
+
   useEffect(() => {
     if (!mascot || !screen) return undefined;
-    const { text, audioUrl } = getBdpiaMascotPrompt(session, screen, t);
     playBdpiaMascotPrompt({ text, audioUrl, mascot });
     return () => stopBdpiaMascotPlayback();
-  }, [
-    mascot,
-    screen,
-    session,
-    triggerKey,
-    t,
-  ]);
+  }, [mascot, text, audioUrl, screenIdentity]);
 
   useEffect(() => {
     if (muted) stopBdpiaMascotPlayback();
