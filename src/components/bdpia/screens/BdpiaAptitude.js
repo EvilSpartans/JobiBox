@@ -43,11 +43,6 @@ export default function BdpiaAptitude({ screen, onSubmit }) {
       ...a,
       [key]: { value: String(value), correct: false, elapsed: 0 },
     }));
-    if (!isLastQ) {
-      setTimeout(() => setGlobalIndex((i) => i + 1), 300);
-    } else if (Object.keys(answers).length + 1 >= totalQ) {
-      setTimeout(() => doSubmit({ ...answers, [key]: { value: String(value), correct: false, elapsed: 0 } }), 300);
-    }
   };
 
   const doSubmit = (finalAnswers) => {
@@ -140,11 +135,12 @@ export default function BdpiaAptitude({ screen, onSubmit }) {
               <button
                 key={String(choice)}
                 type="button"
+                aria-pressed={selected}
                 onClick={() => selectAnswer(block.id, q, choice)}
-                className={`min-h-[56px] tall:min-h-[72px] rounded-xl border text-lg tall:text-xl font-medium text-dark_text_1 ${
+                className={`min-h-[56px] tall:min-h-[72px] rounded-xl border text-lg tall:text-xl ${
                   selected
-                    ? "border-blue_4 bg-blue_4/15"
-                    : "border-white/15 bg-dark_bg_3 hover:bg-dark_hover_1"
+                    ? "border-2 border-blue_4 bg-blue_4/25 ring-2 ring-blue_4/40 text-white font-semibold"
+                    : "border-white/15 bg-dark_bg_3 hover:bg-dark_hover_1 text-dark_text_1 font-medium"
                 }`}
               >
                 {choice}
@@ -167,7 +163,7 @@ export default function BdpiaAptitude({ screen, onSubmit }) {
           <button
             type="button"
             onClick={() => canSubmit && doSubmit()}
-            className="flex-1 min-h-[56px] tall:min-h-[72px] rounded-2xl bg-blue_4 text-lg tall:text-xl font-semibold text-white disabled:opacity-40"
+            className="flex-1 min-h-[56px] tall:min-h-[72px] rounded-2xl bg-blue_4 text-lg tall:text-xl font-semibold text-white shadow-lg shadow-blue_4/20 disabled:opacity-35"
             disabled={!canSubmit}
           >
             {t("bdpia.question.finish")}
@@ -177,7 +173,7 @@ export default function BdpiaAptitude({ screen, onSubmit }) {
             type="button"
             disabled={!answers[`${block.id}_${q.id}`]}
             onClick={() => setGlobalIndex((i) => i + 1)}
-            className="flex-1 min-h-[56px] tall:min-h-[72px] rounded-2xl border border-white/15 text-lg tall:text-xl text-dark_text_1 disabled:opacity-30"
+            className="flex-1 min-h-[56px] tall:min-h-[72px] rounded-2xl bg-blue_4 text-lg tall:text-xl text-white font-semibold shadow-lg shadow-blue_4/20 disabled:opacity-35"
           >
             {t("bdpia.question.next")}
           </button>
